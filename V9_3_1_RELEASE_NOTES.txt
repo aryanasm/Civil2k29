@@ -1,0 +1,10 @@
+CIVIL 2K29 — V9.3.1
+
+FIXED
+- Smart timetable change-type selector now appears in Edit class.
+- Permanent, This week only, One day only, and Cancel class for one day options are available.
+- Service worker cache bumped to v9.3.1 so Cloudflare deployment does not keep serving the old modal.
+- App version metadata updated to 9.3.1.
+
+DEPLOY
+Upload this complete build to Cloudflare Pages. After deployment, refresh/reopen the site once.

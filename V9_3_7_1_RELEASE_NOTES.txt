@@ -1,0 +1,1 @@
+V9.3.7.1: Registration now asks for institute email. Email must match the entered roll number and is used for email + password login. Email verification remains disabled; CR approval controls access.

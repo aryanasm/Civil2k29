@@ -1,0 +1,11 @@
+Civil 2K29 v9.3.6 — Election Security Lock
+
+- Election creation moved to authenticated admin-only RPC.
+- Temporary anonymous create/update election policies removed.
+- Eligible voter management now requires CR Admin authorization.
+- Direct browser writes to election tables are blocked by RLS.
+- Anonymous execution removed from admin election RPCs.
+- Voters can only read their own eligibility; CR Admin can manage the list.
+- UI now shows CR ADMIN · SECURITY LOCKED.
+
+Setup: Run V9_3_6_ELECTION_SECURITY_LOCK.sql in Supabase SQL Editor, then deploy this ZIP.

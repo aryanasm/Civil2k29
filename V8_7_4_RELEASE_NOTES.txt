@@ -1,0 +1,10 @@
+CIVIL 2K29 HUB — V8.7.4 REAL PUSH DELIVERY
+
+- Connected CR live-update publishing to the deployed Supabase Edge Function: send-push.
+- After a news update is saved successfully, the app requests background push delivery.
+- Private VAPID keys remain server-side in Supabase Edge Function Secrets.
+- Existing V8.7.3 auth, account switching, CR routing, password recovery and UI preserved.
+- Service worker cache bumped to v8.7.4 so Cloudflare users receive the update.
+
+DEPLOYMENT:
+Upload this ZIP to Cloudflare Pages. Do not upload the private secrets TXT file.

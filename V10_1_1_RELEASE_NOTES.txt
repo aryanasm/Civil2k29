@@ -1,0 +1,6 @@
+Civil2K29 v10.1.1
+FIX:
+- Added “📅 Semester & holidays” to the real Admin My Account page.
+- Button opens the existing v10.1 Semester Manager.
+- No database changes required.
+- Existing profile, admin role, election and timetable logic preserved.

@@ -1,0 +1,16 @@
+CIVIL 2K29 HUB — V8.2 LIVE ANNOUNCEMENTS
+
+New
+- Supabase is now the live source of truth for announcements.
+- No localStorage announcement feed.
+- Realtime updates without reload.
+- Latest update card + View all history.
+- CR-only composer.
+- Categories: Announcement, Urgent, Class Update, Exam, Event, Resource.
+- Optional pinned updates.
+- Safe HTML escaping for user-posted text.
+- Background browser notifications when permission is granted.
+- Existing V8.1 smart timetable and V8.0 secure election system preserved.
+
+Important
+The build works with the current news table. For pinned updates, run V8_2_OPTIONAL_SQL.sql once.

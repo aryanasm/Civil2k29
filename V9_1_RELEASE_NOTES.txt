@@ -1,0 +1,16 @@
+CIVIL 2K29 V9.1 — SAVED PRACTICAL DASHBOARD
+
+NEW
+- Dedicated My Practicals dashboard
+- Total, Complete and Incomplete counters
+- Search and status filters
+- Continue/edit saved practicals
+- Duplicate practical for a new trial/date
+- Delete with confirmation
+- Re-download completed practical as PDF
+- Progress indicator for incomplete work
+- Save now updates the same practical instead of creating endless duplicates
+- Up to 100 local saved practicals
+
+NO SQL OR SUPABASE CHANGE REQUIRED.
+Deploy directly to Cloudflare Pages.

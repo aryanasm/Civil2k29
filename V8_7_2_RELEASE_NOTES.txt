@@ -1,0 +1,8 @@
+Civil 2K29 V8.7.2 — Account Session Switch Hotfix
+
+Fixed:
+- Old account page no longer remains visible after sign out.
+- Logging into a second account now opens the new account's Home directly.
+- Browser Back can no longer reveal the previous signed-in account page.
+- Account/admin overlays are force-closed on every auth/session refresh.
+- Existing V8.7.1 features preserved.

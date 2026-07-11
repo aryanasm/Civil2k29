@@ -1,0 +1,7 @@
+Civil 2K29 v9.3.10
+- Loading spinner is now wired directly into Save Profile.
+- Save button disables immediately to prevent repeated clicks.
+- Remove Profile Picture also has a loading state.
+- Loading state always clears with try/finally.
+- Upload path now uses the authenticated Supabase user ID directly.
+- Cache version bumped so browsers receive the update.

@@ -1,0 +1,4 @@
+Civil 2K29 v9.3.17
+- Restored Admin role detection using admin_users fallback.
+- Preserved header profile avatar feature.
+- Admin dashboard and admin account controls return for authorized users.

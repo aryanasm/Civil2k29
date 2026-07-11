@@ -1,0 +1,11 @@
+V8.5.1 PASSWORD RECOVERY FIX
+
+Fixed:
+- Password reset email link returning to normal Login / Registration gate.
+- Recovery intent is now preserved before sending the email.
+- Recovery redirect now includes ?password_recovery=1.
+- On return, the app checks both the Supabase recovery session and local recovery state.
+- New Password screen opens even if PASSWORD_RECOVERY event fires before the page listener is ready.
+- Recovery flags are cleared after password is successfully saved.
+
+No SQL required.

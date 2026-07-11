@@ -1,0 +1,20 @@
+CIVIL 2K29 V9.3 — SMART TIMETABLE OVERRIDE SYSTEM
+
+NEW
+- Permanent timetable edit
+- This week only override
+- One day only override
+- One-day class cancellation
+- Temporary changes stored separately from regular timetable
+- Automatic return to regular timetable after override period
+- Realtime sync for timetable overrides
+
+SETUP REQUIRED
+1. Run V9_3_SMART_TIMETABLE_SQL.sql in Supabase SQL Editor.
+2. After Success, deploy this ZIP to Cloudflare Pages.
+
+IMPORTANT
+- Permanent Edit changes the regular weekly timetable.
+- This Week Only does not alter future weeks.
+- One Day Only applies to one selected date.
+- Cancel Class applies only to one selected date.

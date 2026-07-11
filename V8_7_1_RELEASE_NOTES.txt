@@ -1,0 +1,6 @@
+V8.7.1 HOTFIX
+- All approved accounts now open the shared Home page after login.
+- CR no longer auto-opens the full-screen Control centre.
+- Removed the CR dashboard button from the account panel.
+- CR-only tools remain available through the account panel and existing permission checks.
+- Existing V8.7 auth, Supabase, election, timetable, notifications and recovery flows preserved.

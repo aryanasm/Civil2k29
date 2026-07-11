@@ -1,0 +1,25 @@
+CIVIL 2K29 V9.2 — SEMESTER & SUBJECT SYSTEM
+
+NEW
+- Semester selector (3 to 8)
+- Semester 3 pinned as current semester
+- Subject-wise experiment navigation
+- All Experiments mode
+- Subject cards with experiment grouping
+- Semester completion progress
+- Subject-wise practical counts
+- Saved dashboard now shows lab subject context
+- Current semester/subject choice persists on device
+- Scalable structure for future semester labs
+
+PRESERVED
+- V9.1 Saved Practical Dashboard
+- Full Practical mode
+- Quick Calculators
+- Observation tables and calculations
+- Local save/edit/duplicate/delete
+- PDF export
+- Existing Civil 2K29 home/auth/election systems
+
+NO SQL OR SUPABASE CHANGE REQUIRED.
+Deploy directly to Cloudflare Pages.

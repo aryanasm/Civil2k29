@@ -1,0 +1,12 @@
+CIVIL2K29 V11 Phase 1B
+
+Added:
+- Calculator engine roadmap
+- Building Technology calculators placeholder
+- Water Absorption module (planned)
+- Brick Compression module (planned)
+- Aggregate Impact module (planned)
+- Observation table architecture
+- PDF export architecture
+
+Next: actual implementation.

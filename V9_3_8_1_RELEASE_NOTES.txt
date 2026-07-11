@@ -1,0 +1,16 @@
+Civil 2K29 v9.3.8.1 — Corrected Build
+
+FIXED
+- Correct registration table is public.class_members
+- Profile update RPC now updates class_members
+- Admin registry now reads class_members
+- Admin check uses existing public.admin_users
+- Profile picture bucket and own-folder policies included
+- Added delete-own-photo storage policy
+- Cache bumped to v9.3.8.1
+
+INSTALL
+1. Run V9_3_8_1_CORRECTED_SQL.sql in Supabase SQL Editor.
+2. Confirm: Success. No rows returned.
+3. Deploy this ZIP to Cloudflare Pages.
+4. Close the old browser tab and reopen the site.

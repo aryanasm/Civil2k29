@@ -1,0 +1,8 @@
+CIVIL 2K29 HUB — V10.5 ACADEMIC COUNTDOWN
+
+- Added Coming up horizontal academic event cards on Home.
+- Shows next 4 calendar events from Supabase.
+- Each card includes event type, title, date range and live countdown.
+- Works without Semester 3 timetable.
+- Keeps Academic Calendar as source of truth.
+- Old Semester 2 timetable remains disabled on Home.

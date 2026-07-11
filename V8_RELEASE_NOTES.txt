@@ -1,0 +1,21 @@
+CIVIL 2K29 HUB — v8.0 FOUNDATION CLEANUP
+
+What changed
+- Removed the complete old localStorage/demo election engine.
+- Removed fake candidate, fake ballot, fake voter-ID and local result logic.
+- Removed duplicate legacy election admin functions.
+- Kept one election system only: the existing Supabase-backed secure engine.
+- Preserved CR routing to the full-screen Election Control Center.
+- Preserved student routing to the secure voter flow.
+- Preserved timetable, announcements, CR login, Supabase auth and current visual design.
+- Added an internal v8.0 version marker for easier debugging.
+
+Important
+This is intentionally a foundation release. It avoids adding new features before the duplicate election architecture is cleaned up.
+
+Deploy
+Upload the contents as a new Cloudflare Pages deployment, then reopen the site and test:
+1. Public home loads.
+2. CR login persists after reload.
+3. CR -> Election opens full-screen Control Center.
+4. Student -> Election opens secure voting flow.

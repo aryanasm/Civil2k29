@@ -1,0 +1,14 @@
+CIVIL 2K29 HUB — V8.5 PASSWORD ACCOUNTS
+
+Added:
+- Email + password login
+- Password registration with confirmation
+- Show/Hide password controls
+- Forgot password / set password flow
+- Existing magic-link users can set a password using Forgot / set password
+- Persistent Supabase session remains active until sign out
+- Institute email + roll matching preserved
+- Email verification + CR approval gate preserved
+- Existing V8.4 membership, CR admin, election, timetable, notices and push code preserved
+
+No new SQL migration is required for V8.5.

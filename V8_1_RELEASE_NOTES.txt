@@ -1,0 +1,21 @@
+CIVIL 2K29 HUB — v8.1 SMART LIVE TIMETABLE
+
+New in v8.1
+- Live class state: LIVE NOW.
+- Real-time "Ends in X min" countdown.
+- Free-period "Next class in X" countdown.
+- Current-class progress bar.
+- Next class "Starts in X" countdown.
+- Automatic refresh every 30 seconds without page reload.
+- Live class highlighting in Today's timeline.
+- After classes end, shows the next college day and its first class.
+- Better no-class / classes-over states.
+- Current V8.0 Supabase-only election architecture preserved.
+- CR login, election control center, voting, announcements and timetable editing preserved.
+
+Recommended test
+1. Open during a class and verify LIVE NOW + countdown + progress.
+2. Open between classes and verify Free period + next-class countdown.
+3. Open after the last class and verify next college day preview.
+4. Keep page open for a minute and confirm countdown updates automatically.
+5. Re-test CR -> Election and student -> Election.

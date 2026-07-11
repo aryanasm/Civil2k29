@@ -1,0 +1,5 @@
+CIVIL 2K29 V8.8 — CIVIL LAB CALCULATOR
+- Added dedicated Civil Lab Calculator from home quick actions.
+- 21 calculators across Building Materials, Aggregates, Concrete, Soil, Surveying, Fluid Mechanics, Structures and Transportation.
+- Search, category filters, formulas, observation inputs, substitutions, results and units.
+- No database changes required.

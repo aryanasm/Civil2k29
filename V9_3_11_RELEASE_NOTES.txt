@@ -1,0 +1,8 @@
+Civil 2K29 v9.3.11
+- Save button now enters loading state before any form or network code runs.
+- Uses explicit document.getElementById instead of unreliable browser global element variables.
+- Adds a real inline spinner inside the button.
+- Disables the button immediately to prevent repeat clicks.
+- Adds timeouts for auth check, image upload, and profile RPC so saving cannot hang forever.
+- Shows the exact timeout/error message and always restores the button.
+- Cache version bumped to v9.3.11.

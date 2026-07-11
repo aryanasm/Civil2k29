@@ -1,0 +1,17 @@
+V8.5 SETUP
+
+1. In Supabase Dashboard open Authentication > Sign In / Providers > Email.
+2. Keep Email provider enabled.
+3. Keep Confirm email enabled if institute-email verification is required.
+4. In Authentication > URL Configuration:
+   Site URL: https://civil2k29.pages.dev
+   Redirect URL: https://civil2k29.pages.dev/**
+5. Upload this build to Cloudflare Pages.
+
+Existing users:
+Use Login > Forgot / set password once. Open the email link and choose a password.
+After that, normal email + password login works.
+
+New users:
+Register with name, roll, matching institute email and password.
+Verify email, then wait for CR approval.

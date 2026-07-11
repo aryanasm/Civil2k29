@@ -1,0 +1,7 @@
+V10.4 Academic Home UI Fix
+- Fixed permanent Loading academic status bug (database readiness check)
+- Removed fixed-date calendar emoji from hero
+- Replaced Calendar quick-action emoji with neutral calendar symbol
+- Removed empty/overlapping Academic schedule placeholder section
+- Cleaner no-class timeline state
+- Academic status now loads directly from active semester + academic_calendar

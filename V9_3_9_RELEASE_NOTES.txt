@@ -1,0 +1,14 @@
+Civil 2K29 v9.3.9
+
+CHANGES
+- Added reusable loading spinner state to prevent repeated button clicks.
+- Bumped app/service-worker cache version.
+- Replaced broad profile-picture Storage permissions with strict own-folder policies.
+- Keeps SELECT permission needed by Supabase upsert.
+- Keeps profile update RPC authenticated-only.
+- Keeps registration registry authenticated and admin-checked server-side.
+
+DEPLOY
+1. Run V9_3_9_STRICT_PROFILE_SECURITY.sql in Supabase.
+2. Deploy this ZIP to Cloudflare Pages.
+3. Reopen the site in a fresh tab.

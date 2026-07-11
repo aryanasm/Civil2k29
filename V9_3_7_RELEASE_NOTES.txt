@@ -1,0 +1,16 @@
+Civil 2K29 v9.3.7 — CR Approval Signup
+
+- Removed institute email field from signup.
+- Email is derived automatically from roll number.
+- Removed verification-email step from the app flow.
+- New accounts go directly to Pending CR Approval.
+- CR continues to approve/reject from Member approvals.
+
+IMPORTANT ONE-TIME SUPABASE SETTING:
+Authentication > Sign In / Providers > Email > turn OFF "Confirm email".
+Without this, Supabase will still try to send verification emails and may show email rate limit exceeded.
+
+Security model:
+- Student still needs a valid Civil 2K29 roll number.
+- Main app remains locked until member status is approved.
+- CR approval is still enforced by the existing membership system.

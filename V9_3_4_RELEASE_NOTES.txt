@@ -1,0 +1,7 @@
+CIVIL 2K29 V9.3.4
+
+- Added Create Election flow inside Election Control Center.
+- If no election exists, CR Admin now sees a title field and Create Election button.
+- New elections start in draft mode.
+- After creation, candidates can be added and voting can be opened from the same screen.
+- Service worker cache bumped to V9.3.4.

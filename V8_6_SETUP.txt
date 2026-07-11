@@ -1,0 +1,17 @@
+Civil 2K29 Hub V8.6 — CR Password Recovery
+
+WHAT CHANGED
+- Forgot password no longer sends Supabase emails.
+- Student submits a reset request from the login screen.
+- CR sees pending requests in Account > Password reset requests.
+- CR sets a temporary password through a protected Supabase Edge Function.
+- Password is never stored in the database.
+- Existing V8.5.2 login, registration, approval, timetable, election and notification code is preserved.
+
+SETUP REQUIRED
+1. Run V8_6_PASSWORD_RECOVERY_SQL.sql in Supabase SQL Editor.
+2. Deploy the Edge Function in supabase/functions/admin-reset-password/index.ts as: admin-reset-password
+3. Deploy this website build to Cloudflare Pages.
+
+SECURITY
+Never place the Supabase service-role key in index.html. The Edge Function uses server-side secrets only.

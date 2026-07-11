@@ -1,0 +1,30 @@
+CIVIL 2K29 HUB — V8.3 REAL PUSH SETUP
+
+V8.3 adds:
+- Installable PWA
+- Service worker
+- Push subscription on each student's phone
+- Notifications when site is closed or phone is locked
+- Secure server-side push sender template
+- Automatic cleanup of expired subscriptions
+
+IMPORTANT: Real closed-app push needs one-time server setup.
+
+1) Run V8_3_PUSH_SQL.sql in Supabase SQL Editor.
+2) Generate a VAPID key pair (for example with the web-push CLI on a computer).
+3) Put ONLY the public VAPID key in push-config.js.
+4) Deploy the Supabase Edge Function folder: supabase/functions/send-news-push
+5) Add Edge Function secrets:
+   VAPID_PUBLIC_KEY
+   VAPID_PRIVATE_KEY
+   VAPID_EMAIL
+   PUSH_WEBHOOK_SECRET
+6) In Supabase Database Webhooks, create an INSERT webhook for public.news.
+   Target: the deployed send-news-push Edge Function URL
+   Add header: x-push-secret = your PUSH_WEBHOOK_SECRET
+7) Upload all website files to Cloudflare Pages.
+8) Each student opens the site once and taps Enable on “Class alerts”.
+
+Security note:
+- The VAPID private key and service-role key must never be placed in index.html or push-config.js.
+- The browser only receives the public VAPID key.

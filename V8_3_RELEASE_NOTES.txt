@@ -1,0 +1,8 @@
+V8.3 — Real Push Notifications
+• PWA manifest and installability
+• Service worker push handling
+• Push opt-in UI
+• Supabase subscription storage with RLS
+• Supabase Edge Function sender
+• Database webhook architecture
+• Notifications can arrive when the website is closed, after one-time setup and user opt-in

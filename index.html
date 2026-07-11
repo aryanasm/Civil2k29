@@ -1,0 +1,990 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="civil2k29-version" content="9.3.3">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- Civil 2K29 Hub V8.7 Role Dashboard + Mobile UI Fix -->
+<meta name="app-version" content="9.3.12"><title>Civil 2K29 Hub</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#07110d">
+<link rel="apple-touch-icon" href="./icon-192.svg">
+<style>
+:root{--bg:#07110d;--card:#102019;--card2:#162a21;--text:#f5fff9;--muted:#9db2a6;--accent:#6ee7a8;--warn:#ffbd59;--danger:#ff6b6b}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#06100c,#0b1712);color:var(--text);font-family:Inter,system-ui,sans-serif;min-height:100vh}
+.app{max-width:520px;margin:auto;padding:20px 16px 90px}.top{display:flex;justify-content:space-between;align-items:center;margin:8px 0 24px}.brand{font-weight:800}.badge{font-size:12px;background:#173126;color:var(--accent);padding:8px 10px;border-radius:999px}
+h1{font-size:30px;line-height:1.05;margin:0 0 8px}.muted{color:var(--muted)}.hero,.card{background:linear-gradient(145deg,var(--card2),var(--card));border:1px solid #254035;border-radius:24px;padding:18px;box-shadow:0 14px 35px #0005}
+.now{display:flex;justify-content:space-between;gap:14px;align-items:end}.subject{font-size:27px;font-weight:800}.time{font-size:13px;color:var(--accent);font-weight:700}.next{margin-top:14px;padding-top:14px;border-top:1px solid #2b4338}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:16px 0}.quick{background:#11231b;border:1px solid #243c31;color:white;border-radius:18px;padding:13px 5px;text-align:center;font-size:12px}.quick b{display:block;font-size:20px;margin-bottom:4px}
+.section{display:flex;justify-content:space-between;align-items:center;margin:25px 2px 12px}.section h2{font-size:18px;margin:0}.section button,.ghost{border:0;background:none;color:var(--accent);font-weight:700}
+.item{display:flex;gap:12px;align-items:center;padding:13px 0;border-bottom:1px solid #24372f}.dot{width:9px;height:9px;border-radius:50%;background:var(--accent)}.item .main{flex:1}.item b{display:block}.item small{color:var(--muted)}
+.days{display:flex;gap:7px;overflow:auto;margin-bottom:12px}.day{border:1px solid #294237;background:#102019;color:#c8d7cf;border-radius:999px;padding:9px 13px;white-space:nowrap}.day.active{background:var(--accent);color:#082016;border-color:var(--accent);font-weight:800}
+.admin{position:fixed;right:18px;bottom:20px;border:0;border-radius:999px;padding:14px 18px;background:var(--accent);color:#062016;font-weight:900;box-shadow:0 10px 30px #0008}
+.modal{position:fixed;inset:0;background:#000b;display:none;align-items:end;justify-content:center}.sheet{width:min(100%,520px);background:#0d1b15;border-radius:28px 28px 0 0;padding:22px;max-height:88vh;overflow:auto}
+label{display:block;font-size:12px;color:var(--muted);margin:13px 0 6px}input,select,textarea{width:100%;background:#14271e;color:white;border:1px solid #2b4639;border-radius:14px;padding:13px;font:inherit}.actions{display:flex;gap:10px;margin-top:18px}.primary,.secondary,.danger{flex:1;border:0;border-radius:14px;padding:13px;font-weight:800}.primary{background:var(--accent);color:#062016}.secondary{background:#22372e;color:white}.danger{background:#4a2020;color:#ffb0b0}.notice{border-left:3px solid var(--warn);padding-left:12px}.hidden{display:none}.page{position:fixed;inset:0;background:linear-gradient(180deg,#06100c,#0b1712);z-index:20;overflow:auto;display:none}.page.active{display:block}.page-inner{max-width:520px;margin:auto;padding:18px 16px 90px}.page-head{display:flex;align-items:center;gap:12px;margin-bottom:20px}.back{width:42px;height:42px;border:1px solid #294237;border-radius:50%;background:#102019;color:white;font-size:20px}.election-hero{text-align:center;padding:24px}.election-hero .icon{font-size:48px}.security-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:14px 0}.security-chip{background:#102019;border:1px solid #294237;border-radius:16px;padding:12px;font-size:12px;color:#c9d9d0}.candidate-page{display:flex;align-items:center;gap:12px;padding:14px;border:1px solid #294237;border-radius:18px;margin:10px 0;background:#102019}.status-open{color:var(--accent);font-weight:800}.status-closed{color:var(--danger);font-weight:800}.candidate{display:flex;align-items:center;gap:12px;padding:14px;border:1px solid #294237;border-radius:16px;margin:10px 0;cursor:pointer}.candidate.selected{border-color:var(--accent);background:#173126}.avatar{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#284337;font-weight:900}.seal{text-align:center;padding:22px}.seal b{font-size:42px;display:block}.progress{height:9px;background:#24372f;border-radius:99px;overflow:hidden;margin-top:8px}.progress i{display:block;height:100%;background:var(--accent)}
+
+.smart-countdown{margin-top:8px;font-size:14px;font-weight:800;color:var(--accent)}
+.class-progress-wrap{height:7px;background:#24372f;border-radius:99px;overflow:hidden;margin-top:12px}
+.class-progress-bar{height:100%;width:0;background:var(--accent);transition:width .6s ease}
+.next-countdown{margin-top:5px;font-size:13px;font-weight:750;color:var(--accent)}
+.item.live-class{border-color:#3b765d;background:rgba(105,229,165,.06)}
+.item.live-class .dot{box-shadow:0 0 0 6px rgba(105,229,165,.10)}
+
+
+.news-loading{color:var(--muted)}
+.news-card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.news-type{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:850;color:var(--accent);text-transform:uppercase;letter-spacing:.04em}
+.news-time{font-size:12px;color:var(--muted);white-space:nowrap}
+.news-title{font-size:20px;font-weight:850;margin-top:8px}
+.news-body{margin-top:7px;white-space:pre-wrap;line-height:1.45}
+.news-history{margin-top:12px;padding:0;overflow:hidden}
+.news-history .news-row{padding:16px;border-bottom:1px solid var(--line)}
+.news-history .news-row:last-child{border-bottom:0}
+.news-empty{padding:4px 0;color:var(--muted)}
+.pin-row{display:flex;align-items:center;gap:10px;margin-top:14px}
+.pin-row input{width:auto}
+.news-pinned{font-size:12px;font-weight:850;color:#ffbd59}
+.news-live-dot{width:8px;height:8px;border-radius:50%;background:var(--accent);display:inline-block}
+
+
+.push-card{margin:14px 0;padding:14px 16px;border:1px solid #29483a;border-radius:18px;background:#102019;display:flex;gap:12px;align-items:center}
+.push-card .push-copy{flex:1}.push-card b{display:block;margin-bottom:4px}.push-card small{color:var(--muted)}
+.push-btn{border:0;border-radius:14px;padding:11px 14px;background:var(--accent);font-weight:800;color:#07110d}
+.push-btn:disabled{opacity:.55}
+.account-icon{width:38px;height:38px;border:1px solid #29483a;border-radius:50%;background:#173126;color:var(--accent);font-size:18px;display:grid;place-items:center;overflow:hidden;padding:0}.account-icon img{width:100%;height:100%;object-fit:cover;display:block}.auth-gate{position:fixed;inset:0;z-index:12000;display:grid;place-items:center;padding:20px}.auth-gate.hidden,.account-page.hidden{display:none}.auth-backdrop{position:absolute;inset:0;background:#030a077a;backdrop-filter:blur(15px)}.auth-shell{position:relative;width:min(430px,100%);background:linear-gradient(145deg,#162a21,#102019);border:1px solid #315344;border-radius:28px;padding:24px;box-shadow:0 28px 80px #000b}.auth-logo{width:58px;height:58px;border-radius:18px;background:#173126;color:var(--accent);display:grid;place-items:center;font-weight:900;font-size:22px;margin-bottom:20px}.auth-kicker{font-size:12px;font-weight:850;color:var(--accent);letter-spacing:.08em}.auth-wide{width:100%;margin-top:10px}.auth-status{padding:12px 14px;border:1px solid #315344;border-radius:16px;margin:12px 0;background:#0d1b15}.auth-success{color:var(--accent)}.auth-error{color:#ff8d8d}.account-page{position:fixed;inset:0;z-index:11000;background:#07110d;overflow:auto;padding:20px}.account-wrap{max-width:560px;margin:auto}.account-head{display:flex;gap:14px;align-items:center;margin-bottom:20px}.profile-avatar{width:64px;height:64px;border-radius:50%;background:#173126;color:var(--accent);display:grid;place-items:center;font-size:25px;font-weight:900}.profile-row{display:flex;gap:14px;align-items:center}.status-pill{display:inline-flex;margin-top:8px;padding:7px 10px;border-radius:999px;background:#173126;color:var(--accent);font-size:12px;font-weight:800}body.auth-locked main.app,body.auth-locked>button.admin{filter:blur(12px);pointer-events:none;user-select:none}
+.pw-eye{position:absolute;right:10px;top:50%;transform:translateY(-50%);border:0;background:transparent;color:#69e6a7;font-weight:800;padding:10px 6px;cursor:pointer}
+.text-link{border:0;background:transparent;color:#69e6a7;font-weight:800;padding:14px 10px;cursor:pointer;text-align:center}
+
+
+/* V8.7 — mobile-safe alerts/updates and role-based dashboard */
+.push-card{width:100%;margin:18px 0 8px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px 16px}
+.push-card>div:first-child{font-size:26px}.push-copy{min-width:0}.push-copy b{font-size:15px}.push-copy small{display:block;line-height:1.35;overflow-wrap:anywhere}.push-btn{white-space:nowrap;min-width:78px}
+.updates-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:24px 2px 12px}.updates-head h2{margin:0;font-size:18px}.updates-actions{display:flex;align-items:center;gap:6px;flex-shrink:0}.updates-actions button{border:0;background:none;color:var(--accent);font-weight:800;padding:8px 6px}
+.cr-dashboard{position:fixed;inset:0;z-index:11500;background:linear-gradient(180deg,#06100c,#0b1712);overflow:auto;padding:20px}.cr-dashboard.hidden{display:none}.cr-wrap{max-width:560px;margin:auto}.cr-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}.cr-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.cr-tile{border:1px solid #29483a;background:linear-gradient(145deg,#162a21,#102019);color:white;border-radius:20px;padding:18px;text-align:left;min-height:112px}.cr-tile b{display:block;font-size:17px;margin:8px 0 4px}.cr-tile small{color:var(--muted);line-height:1.35}.cr-home-btn{width:100%;margin-top:12px}
+body.cr-mode main.app{display:none}
+@media(max-width:420px){.push-card{grid-template-columns:auto minmax(0,1fr);}.push-btn{grid-column:1/-1;width:100%}.updates-head{align-items:flex-start}.updates-actions{gap:2px}.updates-actions button{font-size:13px}.cr-grid{grid-template-columns:1fr}}
+
+.change-badge{display:inline-block;margin-top:5px;padding:4px 8px;border-radius:999px;font-size:10px;font-weight:800;background:#3e3518;color:#ffd86b}.cancelled-class{opacity:.72;text-decoration:line-through}.override-note{color:#ffd86b;font-size:11px;margin-top:4px}
+
+.profile-photo{width:76px;height:76px;border-radius:24px;object-fit:cover;border:1px solid #315344;background:#173126}
+.profile-edit-grid{display:grid;gap:10px;margin-top:16px}
+.registry-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}
+.registry-stat{padding:12px 8px;border:1px solid #315344;border-radius:16px;background:#10291f;text-align:center}
+.registry-stat b{display:block;font-size:22px;color:#69e5a5}
+.registry-list{display:grid;gap:9px}
+.registry-item{display:flex;gap:11px;align-items:center;padding:12px;border:1px solid #315344;border-radius:16px;background:#10291f}
+.registry-item img,.registry-mini-avatar{width:44px;height:44px;border-radius:14px;object-fit:cover;background:#173126;display:grid;place-items:center;font-weight:800}
+.registry-item .grow{flex:1;min-width:0}.registry-item .grow b,.registry-item .grow small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:480px){.registry-stats{grid-template-columns:1fr 1fr}}
+
+/* v9.3.9 loading state */
+.btn-loading{pointer-events:none!important;opacity:.72!important;cursor:wait!important}
+.btn-loading::before{
+  content:"";display:inline-block;width:18px;height:18px;margin-right:10px;
+  border:2px solid currentColor;border-right-color:transparent;border-radius:50%;
+  vertical-align:-3px;animation:civilSpin .7s linear infinite
+}
+@keyframes civilSpin{to{transform:rotate(360deg)}}
+
+
+/* v9.3.11 guaranteed inline loading indicator */
+.inline-spinner{
+  display:inline-block;width:18px;height:18px;margin-right:10px;
+  border:3px solid rgba(0,0,0,.28);border-top-color:currentColor;
+  border-radius:50%;vertical-align:-4px;animation:civilSpin .7s linear infinite
+}
+button:disabled{cursor:not-allowed!important;opacity:.68!important}
+
+
+/* v10.1 Semester + Holidays */
+.v10-calendar{margin:18px 0;padding:18px;border:1px solid #29483a;border-radius:24px;background:linear-gradient(145deg,#11241b,#0d1c16)}
+.v10-calendar.hidden{display:none}.v10-cal-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.v10-cal-icon{font-size:30px}.v10-cal-title{font-size:20px;font-weight:900}.v10-cal-count{color:var(--accent);font-weight:900;margin-top:6px}
+.v10-form{display:grid;gap:10px}.v10-form input,.v10-form select,.v10-form textarea{width:100%;box-sizing:border-box}
+.v10-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.v10-event{padding:13px 0;border-bottom:1px solid #29483a}
+.v10-event:last-child{border-bottom:0}.v10-chip{display:inline-block;padding:5px 8px;border-radius:999px;background:#173126;color:var(--accent);font-size:11px;font-weight:850}
+
+.academic-upcoming-wrap{margin-top:30px}.academic-upcoming{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(230px,78%);gap:12px;overflow-x:auto;padding:2px 30px 8px;scroll-snap-type:x mandatory;scrollbar-width:none}.academic-upcoming::-webkit-scrollbar{display:none}.academic-event-card{scroll-snap-align:start;border:1px solid var(--line);background:linear-gradient(145deg,rgba(28,58,45,.9),rgba(9,31,22,.94));border-radius:24px;padding:18px;min-height:128px}.academic-event-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.academic-event-type{font-size:12px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--green)}.academic-event-days{font-size:12px;font-weight:800;color:var(--green);white-space:nowrap}.academic-event-title{font-size:20px;font-weight:900;line-height:1.15;margin:12px 0 8px}.academic-event-date{font-size:14px;color:var(--muted)}.academic-upcoming-head{margin-bottom:12px}.hidden{display:none!important}
+</style></head>
+<body><main class="app">
+<div class="top"><div class="brand">CIVIL 2K29 <span class="muted">/ A</span></div><div style="display:flex;gap:8px;align-items:center"><button class="badge" onclick="enableNotifications()" style="border:0">🔔</button><div class="badge" id="onlineBadge">● Connecting</div><button class="account-icon" id="accountBtn" onclick="openAccountPanel()">👤</button></div></div>
+<h1 id="greet">Good morning 👋</h1><p class="muted" id="date"></p>
+<section class="hero"><div class="now"><div style="min-width:0;flex:1"><div class="time" id="nowLabel">NOW</div><div class="subject" id="nowSubject">Loading…</div><div class="muted" id="nowMeta"></div><div id="smartCountdown" class="smart-countdown"></div><div id="classProgressWrap" class="class-progress-wrap" style="display:none"><div id="classProgressBar" class="class-progress-bar"></div></div></div><div id="nowIcon" style="display:none"></div></div><div class="next"><b id="nextSubject">Next class</b><div class="muted" id="nextMeta"></div><div id="nextCountdown" class="next-countdown"></div></div></section>
+<div class="grid"><button class="quick" onclick="scrollToId('today')"><b>◷</b>Today</button><button class="quick" onclick="document.getElementById('v10HolidayCard').scrollIntoView({behavior:'smooth'})"><b>▦</b>Calendar</button><button class="quick" onclick="openElection()"><b>🗳</b>Election</button><button class="quick" onclick="location.href='calculator.html'"><b>🧮</b>Calculator</button></div>
+<div id="pushCard" class="push-card"><div>🔔</div><div class="push-copy"><b>Class alerts</b><small id="pushStatus">Get updates even when this site is closed.</small></div><button id="pushBtn" class="push-btn" onclick="enablePushNotifications()">Enable</button></div>
+
+<div id="v10HolidayCard" class="v10-calendar hidden">
+  <div class="v10-cal-top"><div><div class="auth-kicker">ACADEMIC CALENDAR</div><div id="v10HolidayTitle" class="v10-cal-title">Loading next event…</div><div id="v10HolidayMeta" class="muted"></div><div id="v10HolidayCount" class="v10-cal-count"></div></div><div class="v10-cal-icon">🏖️</div></div>
+</div>
+<div class="updates-head"><h2>Latest updates</h2><div class="updates-actions"><button onclick="toggleNewsHistory()">View all</button><button id="addNoticeBtn" onclick="openNotice()">+ Add</button></div></div><div id="latestNewsCard" class="card notice"><div class="news-loading">Loading live updates…</div></div><div id="newsHistory" class="card news-history hidden"></div>
+<div id="academicUpcomingWrap" class="academic-upcoming-wrap hidden"><div class="section academic-upcoming-head"><h2>Coming up</h2><span class="muted">Academic calendar</span></div><div id="academicUpcoming" class="academic-upcoming"></div></div><div class="section" id="today"><h2>Today's timeline</h2><span class="muted" id="todayName"></span></div><div class="card" id="timeline"></div>
+
+</main>
+
+<section id="crDashboard" class="cr-dashboard hidden"><div class="cr-wrap"><div class="cr-top"><div><div class="auth-kicker">CR ADMIN · SECURITY LOCKED 🔐</div><h1 style="margin-top:6px">Control centre</h1><p class="muted" id="crWelcome">Civil 2K29 · Division A</p></div><button class="account-icon" onclick="openAccountPanel()">👤</button></div><div class="cr-grid"><button class="cr-tile" onclick="openMemberApprovals()"><span>👥</span><b>Member approvals</b><small>Approve or reject new student access requests.</small></button><button class="cr-tile" onclick="openPasswordResetRequests()"><span>🔑</span><b>Password recovery</b><small>Set temporary passwords securely.</small></button><button class="cr-tile" onclick="openElectionControl()"><span>🗳️</span><b>Election control</b><small>Open, close and manage the CR election.</small></button><button class="cr-tile" onclick="showCrHomeForEditing()"><span>✏️</span><b>Class hub editor</b><small>Manage timetable and publish class updates.</small></button><button class="cr-tile" onclick="openSemesterManager()"><span>📅</span><b>Semester & holidays</b><small>Create semesters, publish the active term and manage holidays.</small></button></div><button class="secondary auth-wide cr-home-btn" onclick="memberLogout()">Sign out</button></div></section>
+<div id="authGate" class="auth-gate hidden"><div class="auth-backdrop"></div><div class="auth-shell"><div class="auth-logo">CE</div><div id="authGateBody"></div></div></div>
+<div id="accountPage" class="account-page hidden"><div class="account-wrap"><div class="account-head"><button class="secondary" onclick="closeAccountPanel()">← Back</button><h2>My Account</h2></div><div id="accountBody" class="card">Loading…</div></div></div>
+<div class="modal" id="modal"><div class="sheet"><h2 id="modalTitle">Edit class</h2>
+<div id="classForm"><label>Change type</label><select id="fChangeType" onchange="updateChangeTypeUI()"><option value="permanent">Permanent · Every week</option><option value="week">This week only</option><option value="date">One day only</option><option value="cancel">Cancel class for one day</option></select><div id="overrideDateWrap" class="hidden"><label>Apply on date</label><input id="fOverrideDate" type="date"><small class="muted" id="overrideHint">This temporary change will not modify the regular timetable.</small></div><label>Day</label><select id="fDay"></select><label>Start time</label><input id="fStart" type="time"><label>End time</label><input id="fEnd" type="time"><label>Course</label><input id="fCourse" placeholder="CE 104"><label>Subject</label><input id="fSubject" placeholder="Surveying-I"><label>Room / note</label><input id="fRoom" placeholder="ARC-109"><div class="actions"><button class="secondary" onclick="closeModal()">Cancel</button><button class="primary" onclick="saveClass()">Save change</button></div><button class="danger" id="deleteBtn" onclick="deleteClass()" style="width:100%;margin-top:10px">Delete regular class</button></div>
+<div id="noticeForm" class="hidden"><label>Update type</label><select id="nType"><option>Announcement</option><option>Urgent</option><option>Class Update</option><option>Exam</option><option>Event</option><option>Resource</option></select><label>Title</label><input id="nTitle" maxlength="80" placeholder="Short, clear title"><label>Message</label><textarea id="nBody" maxlength="500" placeholder="What should the class know?"></textarea><label class="pin-row"><input id="nPinned" type="checkbox"> Pin this update to the top</label><div class="actions"><button class="secondary" onclick="closeModal()">Cancel</button><button class="primary" id="postNoticeBtn" onclick="saveNotice()">Post live update</button></div></div>
+</div></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2">
+// v9.3.9: prevents double submit and gives visible progress.
+function setButtonLoading(button, loading, label){
+  if(!button) return;
+  if(loading){
+    button.dataset.originalText = button.textContent;
+    button.classList.add('btn-loading');
+    button.disabled = true;
+    button.setAttribute('aria-busy','true');
+    if(label) button.textContent = label;
+  }else{
+    button.classList.remove('btn-loading');
+    button.disabled = false;
+    button.removeAttribute('aria-busy');
+    if(button.dataset.originalText) button.textContent = button.dataset.originalText;
+  }
+}
+
+</script>
+<script>
+function closeElectionControl(){
+  document.getElementById('electionControlPage').style.display='none';
+  document.body.style.overflow='';
+}
+async function getCurrentElection(){
+  const {data,error}=await db.from('elections').select('*').eq('title','3rd Sem CR Election').order('created_at',{ascending:false}).limit(1);
+  if(error) throw error;
+  if(!data||!data.length) throw new Error('Election not found');
+  return data[0];
+}
+async function openElectionControl(){
+  if(!admin) return alert('Admin login required');
+  const page=document.getElementById('electionControlPage');
+  page.style.display='block'; document.body.style.overflow='hidden';
+  await renderElectionControl();
+}
+async function renderElectionControl(){
+  const body=document.getElementById('eccBody');
+  body.innerHTML='<p class="muted">Loading secure controls…</p>';
+  try{
+    const e=await getCurrentElection();
+    const [{data:cands,error:ce},{data:turnout,error:te},{data:eligibleRows,error:ee}]=await Promise.all([
+      db.from('candidates').select('*').eq('election_id',e.id).order('created_at'),
+      db.rpc('get_election_turnout',{p_election_id:e.id}),
+      db.from('eligible_voters').select('email').eq('election_id',e.id)
+    ]);
+    if(ce) throw ce; if(te) throw te; if(ee) throw ee;
+    const eligibleSet=new Set((eligibleRows||[]).map(r=>String(r.email||'').toLowerCase()));
+    const t=(turnout&&turnout[0])||{total_eligible:0,total_voted:0};
+    const pct=Number(t.total_eligible)?Math.round(Number(t.total_voted)*100/Number(t.total_eligible)):0;
+
+    let actions='';
+    if(e.status==='draft') actions=`
+      <button class="primary" style="width:100%;margin-top:12px" onclick="eccOpen('${e.id}')">🚀 OPEN VOTING</button>
+      <p class="muted">Opening makes the ballot live for all verified eligible students.</p>`;
+    if(e.status==='open') actions=`
+      <button class="primary" style="width:100%;margin-top:12px" onclick="eccClose('${e.id}')">🔒 CLOSE VOTING</button>
+      <p class="muted">Candidate-wise counts remain sealed until voting is closed.</p>`;
+    if(e.status==='closed'||e.status==='declared') actions=`
+      <button class="primary" style="width:100%;margin-top:12px" onclick="eccResults('${e.id}')">🏆 VIEW SEALED RESULTS</button>`;
+
+    body.innerHTML=`
+      <div class="card"><h2 style="margin-top:0">${e.title}</h2><b>Status: ${String(e.status).toUpperCase()}</b></div>
+      <div class="card"><h3>Live turnout</h3><div style="font-size:34px;font-weight:800">${t.total_voted} / ${t.total_eligible}</div><p class="muted">${pct}% turnout · candidate counts sealed</p></div>
+      <div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><h3>Candidates</h3><b>${(cands||[]).length}</b></div>
+        ${(cands||[]).map(c=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-top:1px solid rgba(255,255,255,.12)"><b>${c.name}</b>${e.status==='draft'?`<button class="secondary" onclick="eccRemove('${e.id}','${c.id}',${JSON.stringify(c.name)})">Remove</button>`:''}</div>`).join('')||'<p class="muted">No candidates yet.</p>'}
+        ${e.status==='draft'?`<div style="display:flex;gap:8px;margin-top:14px"><input id="eccCandidateName" placeholder="Candidate name" style="flex:1"><button class="primary" onclick="eccAdd('${e.id}')">+ Add</button></div>`:''}
+      </div>
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+          <div><h3 style="margin-bottom:4px">Who can vote?</h3><p class="muted" style="margin-top:0">Choose eligible Civil 2K29 students.</p></div>
+          <b id="eccSelectedVoterCount">${eligibleSet.size} selected</b>
+        </div>
+        ${e.status==='draft'?`
+          <label style="display:flex;align-items:center;gap:10px;padding:10px 0"><input type="checkbox" onchange="eccToggleAllVoters(this.checked)"> <b>Select all 65</b></label>
+          <div style="max-height:330px;overflow:auto;border-top:1px solid rgba(255,255,255,.12);border-bottom:1px solid rgba(255,255,255,.12)">
+            ${Array.from({length:65},(_,i)=>i+1).map(n=>{const email=eccRollEmail(n);return `<label style="display:flex;align-items:center;gap:12px;padding:10px 4px;border-bottom:1px solid rgba(255,255,255,.07)"><input class="ecc-voter-check" type="checkbox" value="${email}" ${eligibleSet.has(email)?'checked':''} onchange="eccUpdateVoterCount()"><span><b>U25CE${String(n).padStart(3,'0')}</b><br><small class="muted">${email}</small></span></label>`}).join('')}
+          </div>
+          <button id="eccSaveVotersBtn" class="primary" style="width:100%;margin-top:14px" onclick="eccSaveVoters('${e.id}')">Save Eligible Voters</button>
+        `:`<p><b>${t.total_eligible}</b> eligible voters locked for this election.</p>`}
+      </div>
+      <div class="card"><h3>Election controls</h3>${actions}</div>
+      <div id="eccResultsBox"></div>`;
+  }catch(err){
+    if(String(err.message||'').includes('Election not found')){
+      body.innerHTML=`
+        <div class="card">
+          <h2 style="margin-top:0">Create new election</h2>
+          <p class="muted">No election exists right now. Create one here, then add candidates and open voting when ready.</p>
+          <label>Election title</label>
+          <input id="eccNewElectionTitle" value="3rd Sem CR Election" maxlength="80" placeholder="Election title">
+          <button class="primary" id="eccCreateBtn" style="width:100%;margin-top:14px" onclick="eccCreateElection()">🗳 Create Election</button>
+        </div>`;
+    } else {
+      body.innerHTML='<div class="card"><b>Could not load controls</b><p class="muted">'+err.message+'</p></div>';
+    }
+  }
+}
+async function eccCreateElection(){
+  const title=(document.getElementById('eccNewElectionTitle')?.value||'').trim();
+  if(!title) return alert('Enter election title');
+  const btn=document.getElementById('eccCreateBtn');
+  if(btn){btn.disabled=true;btn.textContent='Creating…';}
+  const {data,error}=await db.rpc('admin_create_election',{p_title:title});
+  if(error){
+    if(btn){btn.disabled=false;btn.textContent='🗳 Create Election';}
+    return alert('Could not create election: '+error.message);
+  }
+  await renderElectionControl();
+}
+async function eccAdd(eid){
+  const el=document.getElementById('eccCandidateName'), name=(el?.value||'').trim();
+  if(!name) return alert('Enter candidate name');
+  const {error}=await db.rpc('admin_add_candidate',{p_election_id:eid,p_name:name});
+  if(error) return alert(error.message); await renderElectionControl();
+}
+async function eccRemove(eid,cid,name){
+  if(!confirm(`Remove ${name} from the election?`)) return;
+  const {error}=await db.rpc('admin_remove_candidate',{p_election_id:eid,p_candidate_id:cid});
+  if(error) return alert(error.message); await renderElectionControl();
+}
+
+function eccRollEmail(n){
+  return `u25ce${String(n).padStart(3,'0')}@ced.svnit.ac.in`;
+}
+function eccToggleAllVoters(checked){
+  document.querySelectorAll('.ecc-voter-check').forEach(x=>x.checked=checked);
+  eccUpdateVoterCount();
+}
+function eccUpdateVoterCount(){
+  const n=document.querySelectorAll('.ecc-voter-check:checked').length;
+  const el=document.getElementById('eccSelectedVoterCount');
+  if(el) el.textContent=`${n} selected`;
+}
+async function eccSaveVoters(eid){
+  const emails=[...document.querySelectorAll('.ecc-voter-check:checked')].map(x=>x.value);
+  if(!emails.length) return alert('Select at least one eligible voter.');
+  const btn=document.getElementById('eccSaveVotersBtn');
+  if(btn){btn.disabled=true;btn.textContent='Saving…';}
+  const {error}=await db.rpc('admin_set_eligible_voters',{p_election_id:eid,p_emails:emails});
+  if(error){if(btn){btn.disabled=false;btn.textContent='Save Eligible Voters';} return alert(error.message);}
+  alert(`${emails.length} eligible voters saved.`);
+  await renderElectionControl();
+}
+async function eccOpen(eid){
+  if(!confirm('OPEN VOTING NOW? Verified students will immediately be able to cast their final vote.')) return;
+  const {error}=await db.rpc('admin_open_election',{p_election_id:eid});
+  if(error) return alert(error.message); await renderElectionControl();
+}
+async function eccClose(eid){
+  if(!confirm('CLOSE VOTING? No more votes will be accepted after this.')) return;
+  if(!confirm('Final confirmation: close the election now?')) return;
+  const {error}=await db.rpc('admin_close_election',{p_election_id:eid});
+  if(error) return alert(error.message); await renderElectionControl();
+}
+async function eccResults(eid){
+  const box=document.getElementById('eccResultsBox');
+  box.innerHTML='<div class="card"><p class="muted">Unsealing results…</p></div>';
+  const {data,error}=await db.rpc('get_election_results',{p_election_id:eid});
+  if(error){box.innerHTML='<div class="card">'+error.message+'</div>';return}
+  const rows=data||[], top=rows.length?Number(rows[0].vote_count):0;
+  const winners=rows.filter(r=>Number(r.vote_count)===top);
+  box.innerHTML=`<div class="card"><h2>🏆 Final Results</h2>${rows.map((r,i)=>`<div style="padding:14px 0;border-top:1px solid rgba(255,255,255,.12);display:flex;justify-content:space-between"><b>${i+1}. ${r.candidate_name}</b><b>${r.vote_count} votes</b></div>`).join('')}<p class="muted">${winners.length===1?'Winner: '+winners[0].candidate_name:'Tie: '+winners.map(w=>w.candidate_name).join(', ')}</p></div>`;
+}
+
+
+setInterval(()=>{const b=document.getElementById('electionControlBtn');if(b)b.style.display=admin?'inline-flex':'none'},500);
+
+</script>
+<script>
+const seed=[
+['Monday','08:30','09:20','HS 110','English & Professional Communication','ARC-109'],['Monday','09:30','10:20','MA 108','Mathematics-II','ARC-109'],['Monday','10:30','11:20','CE 102','Mechanics of Materials','ARC-109'],['Monday','11:30','12:20','MG 110','Innovation, Incubation & Entrepreneurship','ARC-109'],
+['Tuesday','08:30','09:20','MA 108','Mathematics-II','ARC-109'],['Tuesday','09:30','10:20','CE 102','Mechanics of Materials','ARC-109'],['Tuesday','10:30','11:20','CE 104','Surveying-I','ARC-109'],['Tuesday','11:30','12:20','HS 110','English & Professional Communication','ARC-109'],['Tuesday','14:00','15:50','CY 108 (P)','Material Science Practical','Batch A1'],['Tuesday','16:00','17:50','CY 108 (P)','Material Science Practical','Batch A2'],
+['Wednesday','08:30','09:20','CE 102','Mechanics of Materials','ARC-109'],['Wednesday','09:30','10:20','CE 104','Surveying-I','ARC-109'],['Wednesday','10:30','11:20','CY 108','Material Science','ARC-109'],['Wednesday','11:30','12:20','MG 110 (T)','IIE Tutorial','ARC-109'],['Wednesday','14:00','15:50','CE 102 (P)','Mechanics of Materials Practical','Batch A1'],['Wednesday','14:00','15:50','CE 104 (P)','Surveying Practical','Batch A2'],['Wednesday','16:00','16:50','HS 110 (T)','English Tutorial','ARC-109'],
+['Thursday','08:30','09:20','CE 104','Surveying-I','ARC-109'],['Thursday','09:30','10:20','CY 108','Material Science','ARC-109'],['Thursday','10:30','11:20','MG 110','Innovation, Incubation & Entrepreneurship','ARC-109'],['Thursday','15:00','15:50','CE 104 (T)','Surveying Tutorial','ARC-109'],['Thursday','16:00','16:50','HS 110','English & Professional Communication','ARC-109'],
+['Friday','08:30','09:20','CY 108','Material Science','ARC-109'],['Friday','09:30','10:20','MG 110','Innovation, Incubation & Entrepreneurship','ARC-109'],['Friday','10:30','11:20','MA 108','Mathematics-II','ARC-109'],['Friday','11:30','12:20','MA 108 (T)','Mathematics Tutorial','ARC-109'],['Friday','14:00','15:50','CE 102 (P)','Mechanics of Materials Practical','Batch A2'],['Friday','14:00','15:50','CE 104 (P)','Surveying Practical','Batch A1']
+].map((x,i)=>({id:i+1,day:x[0],start:x[1],end:x[2],course:x[3],subject:x[4],room:x[5]}));
+const SUPABASE_URL='https://neguelnkjarkeagkrsnj.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY='sb_publishable_yY-TLpUyGZ5INtI2-DmR6A_hb24H-en';
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+
+const $=id=>document.getElementById(id);
+const greet=$('greet'), date=$('date'), nowSubject=$('nowSubject'), nowMeta=$('nowMeta'),
+nextSubject=$('nextSubject'), nextMeta=$('nextMeta'), todayName=$('todayName'),
+timeline=$('timeline'), daySchedule=$('daySchedule'), noticeTitle=$('noticeTitle'),
+noticeBody=$('noticeBody'), modal=$('modal'), classForm=$('classForm'),
+noticeForm=$('noticeForm'), modalTitle=$('modalTitle'), deleteBtn=$('deleteBtn'),
+fDay=$('fDay'), fStart=$('fStart'), fEnd=$('fEnd'), fCourse=$('fCourse'),
+fSubject=$('fSubject'), fRoom=$('fRoom'), nTitle=$('nTitle'), nBody=$('nBody'), nType=$('nType'), nPinned=$('nPinned'),
+onlineBadge=$('onlineBadge');
+
+let classes=[];let timetableOverrides=[];
+let selectedDay=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][new Date().getDay()];
+if(selectedDay==='Saturday'||selectedDay==='Sunday')selectedDay='Monday';
+let editing=null, admin=false, currentMember=null; const days=['Monday','Tuesday','Wednesday','Thursday','Friday'];
+function persist(){}
+async function loadOnlineData(){
+ const ovResult=await db.from('timetable_overrides').select('*').gte('override_date',new Date(Date.now()-86400000).toISOString().slice(0,10)).order('override_date',{ascending:true});
+ timetableOverrides=ovResult.error?[]:(ovResult.data||[]);
+
+ const {data,error}=await db.from('timetable').select('*');
+ if(error){console.error(error);classes=seed;onlineBadge.textContent='● Offline';}
+ else {classes=(data||[]).map(x=>({id:x.id,day:x.day,start:String(x.start_time).slice(0,5),end:String(x.end_time).slice(0,5),course:x.course_code,subject:x.subject,room:x.room||'',batch:x.batch||'All'}));onlineBadge.textContent='● Live';}
+ const newsResult=await db.from('news').select('*').order('created_at',{ascending:false}).limit(50);
+ if(newsResult.error){console.error('News load failed',newsResult.error);}
+ else {liveNews=normalizeNews(newsResult.data||[]);}
+ render();
+}
+function subscribeRealtime(){
+ db.channel('civil2k29-live')
+ .on('postgres_changes',{event:'*',schema:'public',table:'timetable'},()=>loadOnlineData())
+ .on('postgres_changes',{event:'*',schema:'public',table:'news'},async(payload)=>{
+   const before=liveNews[0]?.id;
+   const result=await db.from('news').select('*').order('created_at',{ascending:false}).limit(50);
+   if(!result.error){
+     liveNews=normalizeNews(result.data||[]);
+     renderNews();
+     const newest=liveNews[0];
+     if(payload.eventType==='INSERT'&&newest&&newest.id!==before&&Notification.permission==='granted'&&document.hidden){
+       new Notification(`${newsIcon(newest.type)} ${newest.title}`,{body:newest.body});
+     }
+   }
+ })
+ .subscribe();
+}
+
+let liveNews=[];
+let newsHistoryOpen=false;
+function newsIcon(type){
+  return ({'Urgent':'🚨','Class Update':'📚','Exam':'📝','Event':'🎉','Resource':'📎','Announcement':'📢'})[type]||'📢';
+}
+function timeAgo(iso){
+  const sec=Math.max(0,Math.floor((Date.now()-new Date(iso).getTime())/1000));
+  if(sec<60)return 'Just now';
+  const min=Math.floor(sec/60); if(min<60)return `${min}m ago`;
+  const hr=Math.floor(min/60); if(hr<24)return `${hr}h ago`;
+  const day=Math.floor(hr/24); if(day<7)return `${day}d ago`;
+  return new Date(iso).toLocaleDateString('en-IN',{day:'numeric',month:'short'});
+}
+function normalizeNews(rows){
+  return (rows||[]).map(n=>({
+    id:n.id,type:n.type||'Announcement',title:n.title||'Untitled update',
+    body:n.body||'',time:n.created_at,pinned:Boolean(n.is_pinned)
+  })).sort((a,b)=>(Number(b.pinned)-Number(a.pinned))||(new Date(b.time)-new Date(a.time)));
+}
+function renderNews(){
+  const latest=document.getElementById('latestNewsCard');
+  const history=document.getElementById('newsHistory');
+  if(!latest||!history)return;
+  const feed=liveNews;
+  if(!feed.length){
+    latest.innerHTML='<div class="news-empty"><b>Welcome to Civil 2K29 Hub</b><p>Live class updates will appear here.</p></div>';
+    history.innerHTML='<div class="news-row muted">No updates yet.</div>';
+    return;
+  }
+  const n=feed[0];
+  latest.innerHTML=`<div class="news-card-head"><span class="news-type"><span class="news-live-dot"></span>${newsIcon(n.type)} ${escapeHtml(n.type)}</span><span class="news-time">${timeAgo(n.time)}</span></div>${n.pinned?'<div class="news-pinned">📌 PINNED</div>':''}<div class="news-title">${escapeHtml(n.title)}</div><div class="news-body muted">${escapeHtml(n.body)}</div>`;
+  history.innerHTML=feed.map(x=>`<div class="news-row"><div class="news-card-head"><span class="news-type">${newsIcon(x.type)} ${escapeHtml(x.type)}</span><span class="news-time">${timeAgo(x.time)}</span></div>${x.pinned?'<div class="news-pinned">📌 PINNED</div>':''}<div style="font-weight:800;margin-top:6px">${escapeHtml(x.title)}</div><div class="muted" style="margin-top:4px;white-space:pre-wrap">${escapeHtml(x.body)}</div></div>`).join('');
+}
+function toggleNewsHistory(){
+  newsHistoryOpen=!newsHistoryOpen;
+  const el=document.getElementById('newsHistory');
+  el.classList.toggle('hidden',!newsHistoryOpen);
+  if(newsHistoryOpen)el.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function escapeHtml(value){
+  return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c]));
+}
+async function enableNotifications(){
+ if(!('Notification' in window)) return alert('Notifications are not supported in this browser.');
+ let result=await Notification.requestPermission();
+ alert(result==='granted'?'Notifications enabled 🔔':'Notification permission not enabled');
+}
+
+function mins(t){let[a,b]=t.split(':').map(Number);return a*60+b}
+
+
+function openElectionPage(){openElection()}
+function closeElectionPage(){document.getElementById('electionPage').classList.remove('active');document.body.style.overflow=''}
+/* =========================================================
+   CIVIL 2K29 HUB v8.0
+   Legacy localStorage election prototype removed.
+   Single source of truth: Supabase election engine.
+   CR -> full-screen Election Control Center
+   Student -> secure Supabase voter flow
+   ========================================================= */
+
+
+function formatDuration(totalMinutes){
+  totalMinutes=Math.max(0,Math.ceil(totalMinutes));
+  const h=Math.floor(totalMinutes/60), m=totalMinutes%60;
+  if(h&&m)return `${h}h ${m}m`;
+  if(h)return `${h}h`;
+  return `${m} min`;
+}
+function classStateAt(dateObj){
+  const day=dateObj.toLocaleDateString('en-US',{weekday:'long'});
+  const now=dateObj.getHours()*60+dateObj.getMinutes()+dateObj.getSeconds()/60;
+  const list=classes.filter(x=>x.day===day).sort((a,b)=>mins(a.start)-mins(b.start));
+  const current=list.find(x=>mins(x.start)<=now&&now<mins(x.end));
+  const next=list.find(x=>mins(x.start)>now);
+  return {day,now,list,current,next};
+}
+function findNextCollegeClass(dateObj){
+  for(let add=1;add<=7;add++){
+    const d=new Date(dateObj);
+    d.setDate(d.getDate()+add);
+    const day=d.toLocaleDateString('en-US',{weekday:'long'});
+    const list=classes.filter(x=>x.day===day).sort((a,b)=>mins(a.start)-mins(b.start));
+    if(list.length)return {date:d,day,klass:list[0]};
+  }
+  return null;
+}
+function renderAcademicUpcoming(events,sem,today){
+  const wrap=document.getElementById('academicUpcomingWrap'), box=document.getElementById('academicUpcoming');
+  if(!wrap||!box)return;
+  const list=(events||[]).filter(x=>(!sem||!x.semester_id||x.semester_id===sem.id)&&(x.end_date||x.start_date)>=today).slice(0,4);
+  if(!list.length){wrap.classList.add('hidden');box.innerHTML='';return;}
+  wrap.classList.remove('hidden');
+  box.innerHTML=list.map(x=>{
+    const days=Math.max(0,v10DaysUntil(x.start_date));
+    const when=x.start_date<=today?'Now':days===0?'Today':`In ${days} day${days===1?'':'s'}`;
+    const dates=`${v10DateText(x.start_date)}${x.end_date&&x.end_date!==x.start_date?' – '+v10DateText(x.end_date):''}`;
+    return `<div class="academic-event-card"><div class="academic-event-top"><span class="academic-event-type">${escapeHtml(x.event_type.replaceAll('_',' '))}</span><span class="academic-event-days">${when}</span></div><div class="academic-event-title">${escapeHtml(x.title)}</div><div class="academic-event-date">${dates}</div></div>`;
+  }).join('');
+}
+
+async function renderSmartTimetable(){
+  const d=new Date(), today=localDateISO(d);
+  const countdown=document.getElementById('smartCountdown'), nextCountdown=document.getElementById('nextCountdown');
+  const progressWrap=document.getElementById('classProgressWrap'), icon=document.getElementById('nowIcon');
+  if(progressWrap)progressWrap.style.display='none';
+  todayName.textContent=d.toLocaleDateString('en-US',{weekday:'long'});
+  timeline.innerHTML='<span class="muted">No classes scheduled for today.</span>';
+  try{
+    if(typeof db==='undefined'||!db) throw new Error('Database not ready');
+    const [{data:sems,error:se},{data:events,error:ee}]=await Promise.all([
+      db.from('semesters').select('*').eq('status','active').limit(1),
+      db.from('academic_calendar').select('*').order('start_date',{ascending:true})
+    ]);
+    if(se||ee) throw (se||ee);
+    const sem=sems?.[0]||null;
+    const relevant=(events||[]).filter(x=>!sem||!x.semester_id||x.semester_id===sem.id);
+    const ongoing=relevant.find(x=>x.start_date<=today&&(x.end_date||x.start_date)>=today);
+    const upcoming=relevant.find(x=>x.start_date>today);
+    renderAcademicUpcoming(relevant,sem,today);
+    let title='Academic break', meta='No classes scheduled', label='NOW', emoji='🌴', count='';
+    if(ongoing){
+      title=ongoing.title; meta=ongoing.description||ongoing.event_type.replaceAll('_',' '); label=ongoing.event_type==='exam'?'EXAM PERIOD':'TODAY';
+      emoji=ongoing.event_type==='holiday'?'🎉':ongoing.event_type==='vacation'?'🏖️':ongoing.event_type==='exam'?'📝':'📅';
+      count=(ongoing.end_date&&ongoing.end_date!==ongoing.start_date)?`Until ${v10DateText(ongoing.end_date)}`:'Today';
+    }else if(sem&&today<sem.starts_on){
+      const days=v10DaysUntil(sem.starts_on); title='Summer Break ☀️'; meta='No classes right now'; label='VACATION'; emoji='🏖️'; count=`Semester ${sem.semester_no} begins in ${days} day${days===1?'':'s'}`;
+    }else if(sem&&sem.ends_on&&today>sem.ends_on){
+      title='Semester Break 🎉'; meta='Regular classes are over'; label='BREAK'; emoji='🌴'; count=upcoming?`Next event · ${v10DateText(upcoming.start_date)}`:'';
+    }else{
+      title='Teaching period'; meta=`Semester ${sem?.semester_no||''} is active`; label='ACADEMIC DAY'; emoji='🏫'; count='Check academic calendar for updates';
+    }
+    nowLabel.textContent=label; nowSubject.textContent=title; nowMeta.textContent=meta; if(countdown)countdown.textContent=count; if(icon)icon.textContent=emoji;
+    if(upcoming){nextSubject.textContent=`Next · ${upcoming.title}`;nextMeta.textContent=`${v10DateText(upcoming.start_date)}${upcoming.end_date&&upcoming.end_date!==upcoming.start_date?' – '+v10DateText(upcoming.end_date):''}`;if(nextCountdown)nextCountdown.textContent=`In ${v10DaysUntil(upcoming.start_date)} days`;}
+    else{nextSubject.textContent='No upcoming academic events';nextMeta.textContent='';if(nextCountdown)nextCountdown.textContent='';}
+  }catch(e){
+    document.getElementById('academicUpcomingWrap')?.classList.add('hidden');
+    console.warn('Academic home engine:',e); nowLabel.textContent='ACADEMIC STATUS';nowSubject.textContent='Could not load status';nowMeta.textContent='Refresh once or check connection';if(countdown)countdown.textContent='';if(icon)icon.textContent='';
+  }
+}
+let smartTimetableTimer=null;
+function startSmartTimetableClock(){
+  if(smartTimetableTimer)clearInterval(smartTimetableTimer);
+  renderSmartTimetable();
+  smartTimetableTimer=setInterval(renderSmartTimetable,30000);
+}
+
+
+function effectiveClassesForDate(dateObj){
+ let iso=localDateISO(dateObj),week=mondayOfWeek(dateObj),dayName=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][dateObj.getDay()];
+ let base=classes.filter(c=>c.day===dayName).map(c=>({...c,temporary:false,cancelled:false}));
+ let ovs=timetableOverrides.filter(o=>o.override_date===iso||(o.override_type==='week'&&o.week_start===week));
+ ovs.forEach(o=>{let i=base.findIndex(c=>String(c.id)===String(o.timetable_id));if(i<0)return;if(o.is_cancelled||o.override_type==='cancel')base[i]={...base[i],temporary:true,cancelled:true,overrideLabel:'Cancelled today'};else base[i]={...base[i],start:String(o.start_time||base[i].start).slice(0,5),end:String(o.end_time||base[i].end).slice(0,5),course:o.course_code||base[i].course,subject:o.subject||base[i].subject,room:o.room||base[i].room,temporary:true,overrideLabel:o.override_type==='week'?'This week only':'Today only'}});
+ return base;
+}
+function syncHeaderAvatar(){const btn=document.getElementById('accountBtn');if(!btn)return;const url=currentMember?.avatar_url||'';btn.innerHTML=url?`<img src="${escapeHtml(url)}" alt="Profile picture">`:'👤';}
+function render(){syncHeaderAvatar();const addNoticeBtn=document.getElementById('addNoticeBtn');if(addNoticeBtn)addNoticeBtn.style.display=admin?'inline-flex':'none';
+let d=new Date(), h=d.getHours(); greet.textContent=`Good ${h<12?'morning':h<17?'afternoon':'evening'}${currentMember?.full_name?', '+currentMember.full_name.split(' ')[0]:''} 👋`; date.textContent=d.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'});
+renderSmartTimetable();
+
+let n=JSON.parse(localStorage.getItem('c2k29notice')||'null'); if(n&&noticeTitle&&noticeBody){noticeTitle.textContent=n.title;noticeBody.textContent=n.body}
+try{renderNews()}catch(e){console.warn('News render skipped',e)}
+try{renderElection()}catch(e){console.warn('Election card render skipped',e)}
+startSmartTimetableClock();
+}
+function daysEl(){document.getElementById('days').innerHTML=days.map(x=>`<button class="day ${x===selectedDay?'active':''}" onclick="selectedDay='${x}';render()">${x.slice(0,3)}</button>`).join('')}
+function dayView(){let l=classes.filter(x=>x.day===selectedDay).sort((a,b)=>mins(a.start)-mins(b.start));daySchedule.innerHTML=l.map(x=>`<div class="item" onclick='${admin?`openEditor(${JSON.stringify(x.id)})`:''}'><span class="dot"></span><div class="main"><b>${x.course} · ${x.subject}</b><small>${x.start}–${x.end} · ${x.room}</small></div>${admin?'<span>✎</span>':''}</div>`).join('')||'<span class="muted">No classes</span>'}
+function adminLogin(){openLogin()}
+function openLogin(){
+ modal.style.display='flex'; classForm.classList.add('hidden'); noticeForm.classList.add('hidden');
+ modalTitle.textContent='CR Secure Login';
+ let old=document.getElementById('loginForm'); if(old)old.remove();
+ let div=document.createElement('div'); div.id='loginForm';
+ div.innerHTML=`<label>CR Email</label><input id="loginEmail" type="email" placeholder="Institute email"><label>Password</label><input id="loginPassword" type="password" placeholder="Password"><div class="actions"><button class="secondary" onclick="closeModal()">Cancel</button><button class="primary" id="loginSubmit" type="button" onclick="doLogin()">Login</button></div>`;
+ document.querySelector('.sheet').appendChild(div);
+}
+async function doLogin(){
+ const emailEl=document.getElementById('loginEmail');
+ const passwordEl=document.getElementById('loginPassword');
+ if(!emailEl||!passwordEl)return alert('Login form error. Reopen Admin Login.');
+ const email=emailEl.value.trim();
+ const password=passwordEl.value;
+ if(!email||!password)return alert('Enter both email and password.');
+ const btn=document.getElementById('loginSubmit');
+ if(btn){btn.disabled=true;btn.textContent='Logging in…';}
+ try{
+   const {data,error}=await db.auth.signInWithPassword({email,password});
+   if(error)throw error;
+   await syncAuth();
+   if(!admin){await db.auth.signOut();throw new Error('This account is not authorized as Admin.');}
+   closeModal();
+   alert('Admin login successful 🔐');
+ }catch(err){
+   alert(err.message||'Login failed');
+ }finally{
+   if(btn){btn.disabled=false;btn.textContent='Login';}
+ }
+}
+async function logoutAdmin(){await db.auth.signOut();admin=false;render();alert('Logged out')}
+async function syncAuth(){
+ const {data:{user}}=await db.auth.getUser();
+ if(!user){admin=false;return}
+ const {data}=await db.from('admin_users').select('role').eq('user_id',user.id).maybeSingle();
+ admin=!!data;
+ const adminButton=document.getElementById('adminBtn');
+ if(adminButton)adminButton.textContent=admin?'↪ Logout CR':'⚙ Admin Login';
+ if(admin) dayView();
+}
+function localDateISO(d=new Date()){let y=d.getFullYear(),m=String(d.getMonth()+1).padStart(2,'0'),day=String(d.getDate()).padStart(2,'0');return `${y}-${m}-${day}`}
+function mondayOfWeek(d=new Date()){let x=new Date(d);let day=x.getDay()||7;x.setDate(x.getDate()-day+1);return localDateISO(x)}
+function updateChangeTypeUI(){let t=fChangeType.value,show=t!=='permanent';overrideDateWrap.classList.toggle('hidden',!show);fDay.disabled=t==='date'||t==='cancel';if(t==='week'){fOverrideDate.value=mondayOfWeek();overrideHint.textContent='Applies only during the selected week.'}else if(t==='date'||t==='cancel'){if(!fOverrideDate.value)fOverrideDate.value=localDateISO();overrideHint.textContent=t==='cancel'?'This class will be cancelled only on this date.':'Regular timetable returns automatically after this date.'}}
+function openEditor(id=null){if(!admin)return openLogin();editing=id;modal.style.display='flex';classForm.classList.remove('hidden');noticeForm.classList.add('hidden');modalTitle.textContent=id?'Edit class':'Add class';deleteBtn.style.display=id?'block':'none';fDay.innerHTML=days.map(x=>`<option>${x}</option>`).join('');let x=classes.find(c=>c.id===id);fDay.value=x?.day||selectedDay;fStart.value=x?.start||'08:30';fEnd.value=x?.end||'09:20';fCourse.value=x?.course||'';fSubject.value=x?.subject||'';fRoom.value=x?.room||'ARC-109';fChangeType.value='permanent';fOverrideDate.value=localDateISO();updateChangeTypeUI()}
+async function saveClass(){
+ let type=fChangeType.value;
+ let payload={day:fDay.value,start_time:fStart.value,end_time:fEnd.value,course_code:fCourse.value,subject:fSubject.value,room:fRoom.value,batch:'All'};
+ if(type==='permanent'){
+   let result=editing?await db.from('timetable').update(payload).eq('id',editing):await db.from('timetable').insert(payload);
+   if(result.error)return alert(result.error.message);
+ }else{
+   if(!editing)return alert('Temporary changes must start from an existing regular class. Open that class and edit it.');
+   let date=fOverrideDate.value;if(!date)return alert('Select a date.');
+   let ov={timetable_id:editing,override_type:type,override_date:date,start_time:payload.start_time,end_time:payload.end_time,course_code:payload.course_code,subject:payload.subject,room:payload.room,batch:payload.batch};
+   if(type==='week')ov.week_start=mondayOfWeek(new Date(date+'T12:00:00'));
+   if(type==='cancel'){ov.is_cancelled=true}
+   const {error}=await db.from('timetable_overrides').insert(ov);
+   if(error)return alert(error.message);
+ }
+ closeModal();await loadOnlineData();
+}
+async function deleteClass(){
+ if(!confirm('Delete this class?'))return;
+ const {error}=await db.from('timetable').delete().eq('id',editing);
+ if(error)return alert(error.message);
+ closeModal();await loadOnlineData();
+}
+function openNotice(){
+ if(!admin)return openLogin();
+ modal.style.display='flex';classForm.classList.add('hidden');noticeForm.classList.remove('hidden');
+ modalTitle.textContent='Post live class update';
+ nTitle.value='';nBody.value='';nType.value='Announcement';nPinned.checked=false;
+}
+async function saveNotice(){
+ const title=nTitle.value.trim(), body=nBody.value.trim(), type=nType.value;
+ if(!title)return alert('Add a title first.');
+ if(!body)return alert('Add a message first.');
+ const btn=document.getElementById('postNoticeBtn');
+ btn.disabled=true;btn.textContent='Posting…';
+ let payload={type,title,body,is_pinned:nPinned.checked};
+ let {error}=await db.from('news').insert(payload);
+ if(error&&String(error.message).toLowerCase().includes('is_pinned')){
+   delete payload.is_pinned;
+   ({error}=await db.from('news').insert(payload));
+ }
+ btn.disabled=false;btn.textContent='Post live update';
+ if(error)return alert(error.message);
+ closeModal();
+ await loadOnlineData();
+ // Send a real background push after the update is safely stored.
+ // The Edge Function keeps all private VAPID secrets server-side.
+ try{
+   const {data:{session}}=await db.auth.getSession();
+   const pushRes=await fetch(SUPABASE_URL+'/functions/v1/send-push',{
+     method:'POST',
+     headers:{
+       'Content-Type':'application/json',
+       'apikey':SUPABASE_PUBLISHABLE_KEY,
+       'Authorization':'Bearer '+(session?.access_token||SUPABASE_PUBLISHABLE_KEY)
+     },
+     body:JSON.stringify({
+       title:title,
+       body:body,
+       url:'./',
+       tag:'civil2k29-update'
+     })
+   });
+   if(!pushRes.ok) console.error('Push delivery failed:',await pushRes.text());
+ }catch(pushError){
+   console.error('Push delivery error:',pushError);
+ }
+}
+function closeModal(){
+ modal.style.display='none';
+ ['loginForm','ballotForm','electionPanel'].forEach(id=>{const el=document.getElementById(id);if(el)el.remove();});
+} function scrollToId(id){document.getElementById(id).scrollIntoView({behavior:'smooth'})}
+
+
+function setGateLocked(x){document.body.classList.toggle('auth-locked',x);document.getElementById('authGate').classList.toggle('hidden',!x)}
+function gateMessage(x){document.getElementById('authGateBody').innerHTML=x}
+function gateHome(){gateMessage(`<div class="auth-kicker">CIVIL 2K29 · DIVISION A</div><h2>Class hub access</h2><p class="muted">Login to enter the private class hub. New students create an account, then wait for Admin approval.</p><button class="primary auth-wide" onclick="showMemberLogin()">Login</button><button class="secondary auth-wide" onclick="showRegistration()">New student registration</button>`)}
+function passwordField(id,placeholder='Password'){return `<div style="position:relative"><input id="${id}" type="password" placeholder="${placeholder}" autocomplete="${id.includes('Login')?'current-password':'new-password'}" style="padding-right:58px"><button type="button" class="pw-eye" onclick="togglePassword('${id}',this)" aria-label="Show password">Show</button></div>`}
+function togglePassword(id,btn){const x=document.getElementById(id);if(!x)return;const show=x.type==='password';x.type=show?'text':'password';btn.textContent=show?'Hide':'Show'}
+function validMemberEmail(email){return /^u25ce0(0[1-9]|[1-5][0-9]|6[0-5])@ced\.svnit\.ac\.in$/.test(email)}
+function showMemberLogin(){gateMessage(`<div class="auth-kicker">MEMBER LOGIN</div><h2>Welcome back</h2><label>Institute email</label><input id="memberLoginEmail" type="email" autocomplete="email" placeholder="U25ce025@ced.svnit.ac.in"><label>Password</label>${passwordField('memberLoginPassword')}<button class="primary auth-wide" onclick="passwordLogin()">Login</button><button class="text-link auth-wide" onclick="showForgotPassword()">Forgot / set password</button><button class="secondary auth-wide" onclick="gateHome()">← Back</button><p class="muted">Your login stays saved on this device until you sign out.</p>`)}
+async function passwordLogin(){const email=(document.getElementById('memberLoginEmail')?.value||'').trim().toLowerCase(),password=document.getElementById('memberLoginPassword')?.value||'';if(!validMemberEmail(email))return alert('Use an eligible institute email.');if(!password)return alert('Enter your password.');const btn=document.querySelector('#authGateBody .primary');if(btn){btn.disabled=true;btn.textContent='Logging in…'}const{error}=await db.auth.signInWithPassword({email,password});if(error){if(btn){btn.disabled=false;btn.textContent='Login'}return alert(error.message==='Invalid login credentials'?'Email or password is incorrect. If you used the old magic-link login, tap “Forgot / set password”.':error.message)}}
+
+function showForgotPassword(){gateMessage(`<div class="auth-kicker">PASSWORD HELP</div><h2>Request password reset</h2><p class="muted">No email needed. Send a secure request to the CR. After approval, the CR will give you a temporary password.</p><label>Institute email</label><input id="forgotEmail" type="email" autocomplete="email" placeholder="U25ce025@ced.svnit.ac.in"><button id="passwordResetBtn" class="primary auth-wide" onclick="requestCRPasswordReset()">Request CR reset</button><button class="secondary auth-wide" onclick="showMemberLogin()">← Back to login</button><p class="muted">For privacy, the app will not reveal whether an account exists.</p>`)}
+let passwordResetInFlight=false;
+async function requestCRPasswordReset(){if(passwordResetInFlight)return;const email=(document.getElementById('forgotEmail')?.value||'').trim().toLowerCase();if(!validMemberEmail(email))return alert('Use an eligible institute email.');const btn=document.getElementById('passwordResetBtn');passwordResetInFlight=true;if(btn){btn.disabled=true;btn.textContent='Sending request…'}try{const{error}=await db.rpc('request_password_reset',{p_email:email});if(error)return alert(error.message);gateMessage(`<div class="auth-kicker">REQUEST SENT</div><h2>CR will review it</h2><div class="auth-status auth-success">✓ Password reset request recorded</div><p class="muted">Contact the CR. After approval, use the temporary password once, then change it from your account.</p><button class="secondary auth-wide" onclick="showMemberLogin()">Back to login</button>`)}finally{passwordResetInFlight=false;if(btn){btn.disabled=false;btn.textContent='Request CR reset'}}}
+function showSetNewPassword(){setGateLocked(true);gateMessage(`<div class="auth-kicker">SECURE ACCOUNT</div><h2>Choose a new password</h2><label>New password</label>${passwordField('newPassword','Minimum 8 characters')}<label>Confirm password</label>${passwordField('confirmNewPassword','Repeat password')}<button class="primary auth-wide" onclick="saveNewPassword()">Save password</button>`)}
+async function saveNewPassword(){const p=document.getElementById('newPassword')?.value||'',c=document.getElementById('confirmNewPassword')?.value||'';if(p.length<8)return alert('Password must be at least 8 characters.');if(p!==c)return alert('Passwords do not match.');const{error}=await db.auth.updateUser({password:p});if(error)return alert(error.message);localStorage.removeItem('c2k29_password_recovery');history.replaceState({},'',location.pathname);alert('Password saved. You are now signed in.');await loadMemberAccess()}
+function showRegistration(){gateMessage(`<div class="auth-kicker">NEW STUDENT</div><h2>Create your account</h2><label>Full name</label><input id="regName" maxlength="80" autocomplete="name"><label>Roll number</label><input id="regRoll" placeholder="U25CE025" autocomplete="username"><label>Institute email</label><input id="regEmail" type="email" placeholder="u25ce025@ced.svnit.ac.in" autocomplete="email"><label>Create password</label>${passwordField('regPassword','Minimum 8 characters')}<label>Confirm password</label>${passwordField('regPassword2','Repeat password')}<button class="primary auth-wide" onclick="startRegistration()">Create account & request Admin approval</button><button class="secondary auth-wide" onclick="gateHome()">← Back</button><p class="muted">Your email is used for login only. No email verification is sent; Admin approval unlocks the account.</p>`)}
+async function startRegistration(){const full_name=(regName.value||'').trim(),roll_no=(regRoll.value||'').trim().toUpperCase(),email=(regEmail.value||'').trim().toLowerCase(),password=regPassword.value||'',password2=regPassword2.value||'';if(full_name.length<2)return alert('Enter full name.');if(!/^U25CE0(0[1-9]|[1-5][0-9]|6[0-5])$/.test(roll_no))return alert('Invalid roll number.');if(!validMemberEmail(email))return alert('Enter a valid Civil 2K29 institute email.');if(email!==roll_no.toLowerCase()+'@ced.svnit.ac.in')return alert('Email must match your roll number.');if(password.length<8)return alert('Password must be at least 8 characters.');if(password!==password2)return alert('Passwords do not match.');localStorage.setItem('c2k29_pending_registration',JSON.stringify({full_name,roll_no,email}));const{data,error}=await db.auth.signUp({email,password,options:{data:{full_name,roll_no}}});if(error){localStorage.removeItem('c2k29_pending_registration');return alert(error.message)}if(!data?.session){return gateMessage(`<div class="auth-kicker">SETUP REQUIRED</div><h2>Turn off email confirmation once</h2><p class="muted">Supabase email confirmation is still enabled. Disable Confirm email in Auth settings, then create the account again.</p><button class="secondary auth-wide" onclick="showRegistration()">Back</button>`)}await finishPendingRegistration(data.user);gateMessage(`<div class="auth-kicker">REQUEST SENT</div><h2>Waiting for Admin approval</h2><div class="auth-status auth-success">✓ Account request created</div><p class="muted">Login later with this email and password after the CR approves your request.</p><button class="secondary auth-wide" onclick="memberLogout()">Done</button>`)}
+async function finishPendingRegistration(user){const raw=localStorage.getItem('c2k29_pending_registration');if(!raw)return;let x;try{x=JSON.parse(raw)}catch(_){return}if(user?.email?.toLowerCase()!==x.email)return;const{error}=await db.rpc('submit_member_registration',{p_full_name:x.full_name,p_roll_no:x.roll_no});if(!error)localStorage.removeItem('c2k29_pending_registration')}
+async function loadMemberAccess(){const profileEditorOpen=!accountPage.classList.contains('hidden')&&!!document.getElementById('profilePhoto');if(!profileEditorOpen){accountPage.classList.add('hidden');document.body.style.overflow='';}const{data:{user}}=await db.auth.getUser();if(!user){currentMember=null;admin=false;showCrDashboard(false);setGateLocked(true);gateHome();render();return}await finishPendingRegistration(user);const{data,error}=await db.rpc('get_my_member_profile');currentMember=!error?(Array.isArray(data)?(data[0]||null):(data||null)):null;if(!currentMember){admin=false;showCrDashboard(false);setGateLocked(true);gateMessage(`<div class="auth-kicker">REGISTRATION REQUIRED</div><h2>Complete your profile</h2><p class="muted">Your account exists, but no membership request was found.</p><button class="primary auth-wide" onclick="showRegistration()">Create access request</button><button class="secondary auth-wide" onclick="memberLogout()">Sign out</button>`);render();return}if(currentMember.status!=='approved'){admin=false;showCrDashboard(false);setGateLocked(true);gateMessage(`<div class="auth-kicker">CR APPROVAL</div><h2>${currentMember.status==='rejected'?'Request rejected':'Waiting for Admin approval'}</h2><div class="auth-status ${currentMember.status==='rejected'?'auth-error':'auth-success'}">${currentMember.status==='rejected'?'Not approved':'✓ Account request submitted'}</div><p class="muted">${currentMember.status==='rejected'?'Contact the CR if this was a mistake.':'The home screen unlocks after Admin approval.'}</p><button class="secondary auth-wide" onclick="memberLogout()">Sign out</button>`);render();return}const {data:adminRow}=await db.from('admin_users').select('role').eq('user_id',user.id).maybeSingle();admin=!!currentMember.is_cr_admin||!!adminRow;currentMember.is_cr_admin=admin;setGateLocked(false);showCrDashboard(false);render();window.scrollTo({top:0,behavior:'auto'})}
+function showCrDashboard(show){const el=document.getElementById('crDashboard');if(!el)return;el.classList.toggle('hidden',!show);document.body.classList.toggle('cr-mode',!!show);if(show&&currentMember){document.getElementById('crWelcome').textContent=`Welcome, ${currentMember.full_name} · Civil 2K29`}}
+function showCrHomeForEditing(){showCrDashboard(false);document.body.classList.remove('cr-mode');window.scrollTo({top:0,behavior:'smooth'})}
+async function memberLogout(){
+  // Close every account/admin overlay BEFORE clearing the session so the old account can never remain in browser history/UI.
+  accountPage.classList.add('hidden');
+  document.body.style.overflow='';
+  showCrDashboard(false);
+  try{ history.replaceState({screen:'home'},'',location.pathname); }catch(e){}
+  await db.auth.signOut();
+  currentMember=null;admin=false;
+  setGateLocked(true);gateHome();render();
+  window.scrollTo({top:0,behavior:'auto'});
+}
+function memberPhoto(m){return m?.avatar_url||''}
+function avatarMarkup(m,cls='profile-avatar'){let url=memberPhoto(m),initials=(m?.full_name||'?').split(/\s+/).map(x=>x[0]).slice(0,2).join('').toUpperCase();return url?`<img class="${cls==='profile-avatar'?'profile-photo':cls}" src="${escapeHtml(url)}" alt="Profile picture">`:`<div class="${cls}">${escapeHtml(initials)}</div>`}
+async function openAccountPanel(){if(!currentMember)return;accountPage.classList.remove('hidden');document.body.style.overflow='hidden';accountBody.innerHTML=`<div class="profile-row">${avatarMarkup(currentMember)}<div><h2 style="margin:0">${escapeHtml(currentMember.full_name)}</h2><div class="muted">${escapeHtml(currentMember.roll_no)}</div><span class="status-pill">✓ Approved member</span></div></div><div style="margin-top:20px"><b>Institute email</b><p class="muted">${escapeHtml(currentMember.email)}</p><b>Role</b><p class="muted">${currentMember.is_cr_admin?'Admin':'Student'}</p>${currentMember.bio?`<b>Bio / skills</b><p class="muted">${escapeHtml(currentMember.bio)}</p>`:''}</div><button class="primary auth-wide" onclick="openEditProfile()">Edit profile & photo</button>${currentMember.is_cr_admin?'<button class="primary auth-wide" onclick="openAdminRegistry()">Registration overview</button><button class="primary auth-wide" onclick="openMemberApprovals()">Member approval requests</button><button class="primary auth-wide" onclick="openPasswordResetRequests()">Password reset requests</button><button class="primary auth-wide" onclick="openSemesterManager()">📅 Semester &amp; holidays</button>':''}<button class="secondary auth-wide" onclick="memberLogout()">Sign out</button>`}
+function openEditProfile(){accountBody.innerHTML=`<h2>Edit profile</h2><div class="profile-row">${avatarMarkup(currentMember)}<div><b>Profile picture</b><div class="tiny">JPG, PNG or WebP · max 3 MB</div></div></div><div class="profile-edit-grid"><input id="profilePhoto" type="file" accept="image/jpeg,image/png,image/webp" onclick="event.stopPropagation()" onchange="event.stopPropagation()"><label>Full name</label><input id="profileName" maxlength="80" value="${escapeHtml(currentMember.full_name||'')}"><label>Bio / skills</label><textarea id="profileBio" maxlength="180" placeholder="AutoCAD, photography, surveying…">${escapeHtml(currentMember.bio||'')}</textarea><button class="primary auth-wide" onclick="saveProfile(this)">Save profile</button><button class="secondary auth-wide" onclick="removeProfilePhoto(this)">Remove profile picture</button><button class="secondary auth-wide" onclick="openAccountPanel()">← Back</button></div>`}
+async function saveProfile(btn){
+  if(!btn || btn.disabled)return;
+
+  // Start UI feedback BEFORE reading any form fields or making network calls.
+  const originalHTML=btn.innerHTML;
+  btn.disabled=true;
+  btn.classList.add('btn-loading');
+  btn.setAttribute('aria-busy','true');
+  btn.innerHTML='<span class="inline-spinner" aria-hidden="true"></span><span>Saving…</span>';
+
+  const timeout=(promise,ms,label)=>Promise.race([
+    promise,
+    new Promise((_,reject)=>setTimeout(()=>reject(new Error(label||'Request timed out. Please try again.')),ms))
+  ]);
+
+  try{
+    const nameEl=document.getElementById('profileName');
+    const bioEl=document.getElementById('profileBio');
+    const photoEl=document.getElementById('profilePhoto');
+
+    if(!nameEl || !bioEl || !photoEl)throw new Error('Profile form could not be loaded. Refresh the page once.');
+
+    const full_name=(nameEl.value||'').trim();
+    const bio=(bioEl.value||'').trim();
+    let avatar_url=currentMember?.avatar_url||null;
+
+    if(full_name.length<2)throw new Error('Enter a valid name.');
+
+    const file=photoEl.files?.[0];
+    if(file){
+      if(file.size>3*1024*1024)throw new Error('Profile picture must be under 3 MB.');
+
+      const userResult=await timeout(db.auth.getUser(),10000,'Login check timed out. Check your internet and try again.');
+      const user=userResult?.data?.user;
+      if(userResult?.error || !user)throw new Error('Session expired. Please log in again.');
+
+      const ext=(file.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'');
+      const path=`${user.id}/avatar.${ext||'jpg'}`;
+
+      const up=await timeout(
+        db.storage.from('profile-pictures').upload(path,file,{
+          upsert:true,
+          contentType:file.type||'image/jpeg',
+          cacheControl:'3600'
+        }),
+        25000,
+        'Photo upload is taking too long. Check your internet and try again.'
+      );
+      if(up?.error)throw up.error;
+
+      const pub=db.storage.from('profile-pictures').getPublicUrl(path);
+      avatar_url=pub.data.publicUrl+'?v='+Date.now();
+    }
+
+    const result=await timeout(
+      db.rpc('member_update_profile',{
+        p_full_name:full_name,
+        p_bio:bio,
+        p_avatar_url:avatar_url
+      }),
+      15000,
+      'Profile save is taking too long. Please try again.'
+    );
+    if(result?.error)throw result.error;
+
+    // The update RPC is the source of truth. It returns the saved database row/object.
+    const rpcSaved=Array.isArray(result?.data)?result.data[0]:result?.data;
+    currentMember={
+      ...(currentMember||{}),
+      ...(rpcSaved||{}),
+      full_name:rpcSaved?.full_name||full_name,
+      bio:rpcSaved?.bio ?? bio,
+      avatar_url:rpcSaved?.avatar_url ?? avatar_url
+    };
+
+    // Best-effort refresh only; never turn a successful save into a false failure.
+    try{
+      const verify=await timeout(db.rpc('get_my_member_profile'),10000,'Profile refresh timed out.');
+      if(!verify?.error){
+        const fresh=Array.isArray(verify?.data)?verify.data[0]:verify?.data;
+        if(fresh)currentMember={...currentMember,...fresh,avatar_url:fresh.avatar_url||currentMember.avatar_url};
+      }
+    }catch(refreshError){
+      console.warn('Profile saved; refresh skipped:',refreshError);
+    }
+
+    photoEl.value='';
+    alert('Profile saved successfully.');
+    openAccountPanel();
+  }catch(error){
+    console.error('Profile save failed:',error);
+    alert(error?.message||'Could not update profile.');
+  }finally{
+    btn.disabled=false;
+    btn.classList.remove('btn-loading');
+    btn.removeAttribute('aria-busy');
+    btn.innerHTML=originalHTML;
+  }
+}
+async function removeProfilePhoto(btn){
+  if(btn?.disabled)return;
+  if(!confirm('Remove profile picture?'))return;
+  setButtonLoading(btn,true,'Removing…');
+  try{
+    let {data,error}=await db.rpc('member_update_profile',{p_full_name:currentMember.full_name,p_bio:currentMember.bio||'',p_avatar_url:null});
+    if(error)throw error;
+    currentMember={...currentMember,avatar_url:null};
+    openAccountPanel();
+  }catch(error){
+    alert(error?.message||'Could not remove profile picture.');
+  }finally{
+    setButtonLoading(btn,false);
+  }
+}
+async function openAdminRegistry(){accountBody.innerHTML='<h2>Registration overview</h2><p class="muted">Loading members…</p>';let {data,error}=await db.rpc('admin_registration_registry');if(error)return alert(error.message);let rows=data||[],count=s=>rows.filter(x=>x.status===s).length;accountBody.innerHTML=`<h2>Registration overview</h2><p class="muted">All account requests and members</p><div class="registry-stats"><div class="registry-stat"><b>${rows.length}</b><small>Total</small></div><div class="registry-stat"><b>${count('pending')}</b><small>Pending</small></div><div class="registry-stat"><b>${count('approved')}</b><small>Approved</small></div><div class="registry-stat"><b>${count('rejected')}</b><small>Rejected</small></div></div><input id="registrySearch" class="search" placeholder="Search name, roll or email…" oninput="filterRegistry()"><div id="registryList" class="registry-list">${registryCards(rows)}</div><button class="secondary auth-wide" onclick="openAccountPanel()">← Back</button>`;window.__registryRows=rows}
+function registryCards(rows){return rows.length?rows.map(x=>`<div class="registry-item">${x.avatar_url?`<img src="${escapeHtml(x.avatar_url)}">`:`<div class="registry-mini-avatar">${escapeHtml((x.full_name||'?').slice(0,1).toUpperCase())}</div>`}<div class="grow"><b>${escapeHtml(x.full_name||'Unnamed')}</b><small>${escapeHtml(x.roll_no||'')} · ${escapeHtml(x.email||'')}</small><small>${escapeHtml(x.status||'pending')} · ${x.created_at?new Date(x.created_at).toLocaleString():''}</small></div></div>`).join(''):'<div class="auth-status">No registrations yet.</div>'}
+function filterRegistry(){let q=(registrySearch.value||'').toLowerCase(),rows=(window.__registryRows||[]).filter(x=>(`${x.full_name||''} ${x.roll_no||''} ${x.email||''}`).toLowerCase().includes(q));registryList.innerHTML=registryCards(rows)}
+async function openMemberApprovals(){const{data,error}=await db.rpc('admin_list_member_requests');if(error)return alert(error.message);const pending=(data||[]).filter(x=>x.status==='pending');accountBody.innerHTML=`<h2>Member approvals</h2><p class="muted">${pending.length} pending</p>${pending.length?pending.map(x=>`<div class="auth-status"><b>${escapeHtml(x.full_name)}</b><div class="muted">${escapeHtml(x.roll_no)} · ${escapeHtml(x.email)}</div><div class="actions"><button class="secondary" onclick="reviewMember('${x.id}','rejected')">Reject</button><button class="primary" onclick="reviewMember('${x.id}','approved')">Approve</button></div></div>`).join(''):'<div class="auth-status auth-success">✓ No pending requests</div>'}<button class="secondary auth-wide" onclick="openAccountPanel()">← Back</button>`}
+async function reviewMember(id,decision){if(!confirm(`${decision==='approved'?'Approve':'Reject'} this request?`))return;const{error}=await db.rpc('admin_review_member',{p_member_id:id,p_decision:decision});if(error)return alert(error.message);openMemberApprovals()}
+
+async function openPasswordResetRequests(){const{data,error}=await db.rpc('admin_list_password_reset_requests');if(error)return alert(error.message);const pending=(data||[]).filter(x=>x.status==='pending');accountBody.innerHTML=`<h2>Password reset requests</h2><p class="muted">${pending.length} pending · No email required</p>${pending.length?pending.map(x=>`<div class="auth-status"><b>${escapeHtml(x.full_name||x.email)}</b><div class="muted">${escapeHtml(x.roll_no||'')} · ${escapeHtml(x.email)}</div><button class="primary auth-wide" onclick="showTempPasswordForm('${x.id}','${escapeHtml(x.email)}')">Set temporary password</button></div>`).join(''):'<div class="auth-status auth-success">✓ No pending reset requests</div>'}<button class="secondary auth-wide" onclick="openAccountPanel()">← Back</button>`}
+function showTempPasswordForm(requestId,email){accountBody.innerHTML=`<div class="auth-kicker">ADMIN RECOVERY</div><h2>Set temporary password</h2><p class="muted">${escapeHtml(email)}</p><label>Temporary password</label>${passwordField('crTempPassword','Minimum 8 characters')}<label>Confirm password</label>${passwordField('crTempPassword2','Repeat password')}<button class="primary auth-wide" onclick="adminSetTemporaryPassword('${requestId}')">Set password securely</button><button class="secondary auth-wide" onclick="openPasswordResetRequests()">← Back</button><p class="muted">The password is sent directly to Supabase Auth through a protected Edge Function. It is never stored in the database.</p>`}
+async function adminSetTemporaryPassword(requestId){const p=document.getElementById('crTempPassword')?.value||'',c=document.getElementById('crTempPassword2')?.value||'';if(p.length<8)return alert('Temporary password must be at least 8 characters.');if(p!==c)return alert('Passwords do not match.');if(!confirm('Set this temporary password? Share it privately with the student.'))return;const{data:{session}}=await db.auth.getSession();if(!session)return alert('CR session expired. Login again.');const res=await fetch(SUPABASE_URL+'/functions/v1/admin-reset-password',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+session.access_token,'apikey':SUPABASE_PUBLISHABLE_KEY},body:JSON.stringify({request_id:requestId,password:p})});const body=await res.json().catch(()=>({}));if(!res.ok)return alert(body.error||'Password reset failed.');alert('Temporary password set successfully. Share it privately with the student.');openPasswordResetRequests()}
+function closeAccountPanel(){accountPage.classList.add('hidden');document.body.style.overflow=''}
+function recoveryRequested(){return localStorage.getItem('c2k29_password_recovery')==='1'||new URLSearchParams(location.search).get('password_recovery')==='1'||location.hash.includes('type=recovery')}
+db.auth.onAuthStateChange((event,session)=>{if(event==='PASSWORD_RECOVERY'||(recoveryRequested()&&session?.user))return setTimeout(showSetNewPassword,0);setTimeout(loadMemberAccess,0)});
+window.addEventListener('load',()=>setTimeout(async()=>{const{data:{session}}=await db.auth.getSession();if(recoveryRequested()&&session?.user)return showSetNewPassword();loadMemberAccess()},250));
+
+async function openElection(){
+  // CR admin gets the full-screen control center; students get the voter flow.
+  if(admin){
+    closeModal();
+    return openElectionControl();
+  }
+  modal.style.display='flex';
+  classForm.classList.add('hidden'); noticeForm.classList.add('hidden');
+  let old=document.getElementById('electionPanel'); if(old)old.remove();
+  const panel=document.createElement('div'); panel.id='electionPanel';
+  panel.innerHTML='<p class="muted">Loading secure election…</p>';
+  document.querySelector('.sheet').appendChild(panel);
+  modalTitle.textContent='🗳 3rd Sem CR Election';
+
+  const {data:els,error}=await db.from('elections').select('*').eq('title','3rd Sem CR Election').order('created_at',{ascending:false}).limit(1);
+  if(error||!els||!els.length){panel.innerHTML='<p>Election not found.</p>';return}
+  const e=els[0];
+  const {data:cands}=await db.from('candidates').select('*').eq('election_id',e.id).order('created_at');
+  const {data:{user}}=await db.auth.getUser();
+
+  let html=`<div class="card"><b>Status: ${String(e.status).toUpperCase()}</b><p class="muted">${e.status==='draft'?'Voting has not opened yet.':'Secure secret ballot'}</p></div>`;
+  if(!user){
+    html+=`<label>Institute Email</label><input id="voterEmail" type="email" placeholder="U25ce025@ced.svnit.ac.in">
+    <button class="primary" style="width:100%;margin-top:12px" onclick="sendVoterLink('${e.id}')">Send secure login link</button>
+    <p class="muted">Only U25CE001–U25CE065 institute emails are eligible.</p>`;
+  } else {
+    const {error:claimError}=await db.rpc('claim_voter_access',{p_election_id:e.id});
+    if(claimError){
+      html+=`<p><b>Signed in:</b> ${user.email}</p><p class="muted">${claimError.message}</p><button class="secondary" onclick="voterLogout()">Sign out</button>`;
+    } else {
+      const {data:elig}=await db.from('eligible_voters').select('has_voted').eq('election_id',e.id).eq('user_id',user.id).maybeSingle();
+      if(elig&&elig.has_voted){
+        html+=`<div class="card"><b>✓ Vote recorded</b><p class="muted">Your ballot choice is not stored with your identity.</p></div><button class="secondary" onclick="voterLogout()">Sign out</button>`;
+      } else if(e.status!=='open'){
+        html+=`<p><b>✓ Eligible voter verified</b></p><p class="muted">Election is ${e.status}. Voting will unlock when the CR opens it.</p><button class="secondary" onclick="voterLogout()">Sign out</button>`;
+      } else {
+        html+=`<p><b>✓ Eligible voter verified</b></p>${(cands||[]).map(c=>`<button type="button" class="primary vote-candidate-btn" style="width:100%;margin:8px 0" data-election-id="${encodeURIComponent(e.id)}" data-candidate-id="${encodeURIComponent(c.id)}" data-candidate-name="${encodeURIComponent(c.name)}">${String(c.name).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}</button>`).join('')}<p class="muted">One person, one vote. Your choice cannot be changed after submission.</p>`;
+      }
+    }
+  }
+  panel.innerHTML=html;
+  panel.querySelectorAll('.vote-candidate-btn').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      confirmVote(
+        decodeURIComponent(btn.dataset.electionId),
+        decodeURIComponent(btn.dataset.candidateId),
+        decodeURIComponent(btn.dataset.candidateName)
+      );
+    });
+  });
+}
+async function sendVoterLink(electionId){
+  const el=document.getElementById('voterEmail'); const email=(el?.value||'').trim().toLowerCase();
+  if(!/^u25ce0(0[1-9]|[1-5][0-9]|6[0-5])@ced\.svnit\.ac\.in$/.test(email)) return alert('Enter an eligible U25CE001–U25CE065 institute email.');
+  const {error}=await db.auth.signInWithOtp({email,options:{emailRedirectTo:'https://civil2k29.pages.dev'}});
+  if(error)return alert(error.message);
+  alert('Secure login link sent. Open your institute inbox and tap the link.');
+}
+async function confirmVote(electionId,candidateId,name){
+  if(!confirm(`Final vote for ${name}? This cannot be changed.`))return;
+  const {data,error}=await db.rpc('cast_vote',{p_election_id:electionId,p_candidate_id:candidateId});
+  if(error)return alert(error.message);
+  alert('Vote recorded securely. Receipt: '+String(data).slice(0,16)+'…');
+  openElection();
+}
+async function voterLogout(){await db.auth.signOut();admin=false;openElection()}
+
+loadOnlineData().then(async()=>{await syncAuth();subscribeRealtime()});
+</script>
+<div class="page" id="electionPage">
+ <div class="page-inner">
+  <div class="page-head"><button class="back" onclick="closeElectionPage()">←</button><div><b>CR Election</b><div class="muted" style="font-size:12px">Civil 2K29 · Division A</div></div></div>
+  <div class="hero election-hero"><div class="icon">🗳️</div><h2 style="margin:8px 0">Choose Your Class Representative</h2><p class="muted">Verified students only. One person, one secret vote.</p><div id="electionStatus"></div></div>
+  <div class="security-grid"><div class="security-chip">🔐 <b>Secret ballot</b><br>Your choice stays private</div><div class="security-chip">✓ <b>One vote only</b><br>Verified voter lock</div><div class="security-chip">👥 <b>Selected voters</b><br>Eligible list only</div><div class="security-chip">📦 <b>Sealed results</b><br>No early candidate count</div></div>
+  <div class="section"><h2>Candidates</h2><span class="muted" id="candidateCount"></span></div>
+  <div id="candidatePreview"></div>
+  <div class="section"><h2>Election control</h2><span class="muted">Neutral admin</span></div>
+  <div class="card" id="electionControl"></div>
+ </div>
+</div>
+
+<div id="electionControlPage" style="display:none;position:fixed;inset:0;z-index:9999;background:#03140c;color:#fff;overflow:auto;padding:20px">
+  <div style="max-width:760px;margin:auto">
+    <div style="display:flex;align-items:center;gap:14px;margin-bottom:24px">
+      <button onclick="closeElectionControl()" class="secondary">← Back</button>
+      <div><h1 style="margin:0">🗳 Election Control Center</h1><p class="muted" style="margin:4px 0">Civil 2K29 · Division A</p></div>
+    </div>
+    <div id="eccBody"><p class="muted">Loading secure controls…</p></div>
+  </div>
+</div>
+
+
+<script>console.info('Civil 2K29 Hub v10.1.1 — admin semester button fix');</script>
+
+<script src="./push-config.js"></script>
+<script>
+let pushRegistration=null;
+function urlBase64ToUint8Array(base64String){
+  const padding='='.repeat((4-base64String.length%4)%4);
+  const base64=(base64String+padding).replace(/-/g,'+').replace(/_/g,'/');
+  const raw=atob(base64); return Uint8Array.from([...raw].map(c=>c.charCodeAt(0)));
+}
+async function initPush(){
+  const status=document.getElementById('pushStatus'), btn=document.getElementById('pushBtn');
+  if(!('serviceWorker' in navigator)||!('PushManager' in window)){status.textContent='Push notifications are not supported here.';btn.disabled=true;return;}
+  try{
+    pushRegistration=await navigator.serviceWorker.register('./sw.js');
+    const sub=await pushRegistration.pushManager.getSubscription();
+    if(sub){status.textContent='Alerts are enabled on this device.';btn.textContent='Enabled';btn.disabled=true;}
+    else if(Notification.permission==='denied'){status.textContent='Notifications are blocked in browser settings.';btn.textContent='Blocked';btn.disabled=true;}
+  }catch(e){console.error('Push init',e);status.textContent='Push setup will finish after V8.3 server setup.';}
+}
+async function enablePushNotifications(){
+  const status=document.getElementById('pushStatus'), btn=document.getElementById('pushBtn');
+  btn.disabled=true;btn.textContent='Enabling…';
+  try{
+    if(!window.CIVIL2K29_PUSH_PUBLIC_KEY||window.CIVIL2K29_PUSH_PUBLIC_KEY.includes('PASTE_')) throw new Error('VAPID public key is not configured yet.');
+    const permission=await Notification.requestPermission();
+    if(permission!=='granted') throw new Error('Notification permission was not allowed.');
+    pushRegistration=pushRegistration||await navigator.serviceWorker.register('./sw.js');
+    const sub=await pushRegistration.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:urlBase64ToUint8Array(window.CIVIL2K29_PUSH_PUBLIC_KEY)});
+    const {data:{session}}=await db.auth.getSession();
+    const payload={endpoint:sub.endpoint,p256dh:btoa(String.fromCharCode(...new Uint8Array(sub.getKey('p256dh')))),auth:btoa(String.fromCharCode(...new Uint8Array(sub.getKey('auth')))),user_agent:navigator.userAgent};
+    const headers={'Content-Type':'application/json','apikey':SUPABASE_PUBLISHABLE_KEY,'Authorization':'Bearer '+(session?.access_token||SUPABASE_PUBLISHABLE_KEY)};
+    const res=await fetch(SUPABASE_URL+'/rest/v1/push_subscriptions',{method:'POST',headers:{...headers,'Prefer':'resolution=merge-duplicates'},body:JSON.stringify(payload)});
+    if(!res.ok) throw new Error(await res.text());
+    status.textContent='Alerts are enabled on this device.';btn.textContent='Enabled';btn.disabled=true;
+  }catch(e){console.error(e);status.textContent=e.message||'Could not enable alerts.';btn.textContent='Enable';btn.disabled=false;}
+}
+window.addEventListener('load',initPush);
+</script>
+
+
+<script>
+if(!localStorage.getItem('c2k29_cache_reset_v103')){
+  localStorage.setItem('c2k29_cache_reset_v103','1');
+  if('caches' in window) caches.keys().then(keys=>Promise.all(keys.filter(k=>k.includes('civil2k29')).map(k=>caches.delete(k))));
+  if('serviceWorker' in navigator) navigator.serviceWorker.getRegistrations().then(rs=>rs.forEach(r=>r.update()));
+}
+</script>
+
+<script>
+/* Civil 2K29 v10.1 — Semester + Holiday UI */
+function v10DateText(v){if(!v)return '';return new Date(v+'T00:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})}
+function v10DaysUntil(v){const a=new Date();a.setHours(0,0,0,0);const b=new Date(v+'T00:00:00');return Math.ceil((b-a)/86400000)}
+async function loadV10HolidayCard(){
+  const card=document.getElementById('v10HolidayCard'); if(!card||!window.db)return;
+  const {data,error}=await db.rpc('get_upcoming_academic_events',{p_limit:10});
+  if(error||!data?.length){card.classList.add('hidden');return}
+  const preferred=data.find(x=>['holiday','vacation'].includes(x.event_type))||data[0], d=v10DaysUntil(preferred.start_date);
+  document.getElementById('v10HolidayTitle').textContent=preferred.title;
+  document.getElementById('v10HolidayMeta').textContent=`${preferred.event_type.replace('_',' ')} · ${v10DateText(preferred.start_date)}${preferred.end_date?' – '+v10DateText(preferred.end_date):''}`;
+  document.getElementById('v10HolidayCount').textContent=d===0?'Today 🎉':d===1?'Tomorrow 🎉':d>1?`In ${d} days`:'Ongoing';
+  card.classList.remove('hidden');
+}
+async function openSemesterManager(){
+  if(!admin)return alert('Admin access required');
+  accountPage.classList.remove('hidden');document.body.style.overflow='hidden';
+  accountBody.innerHTML='<h2>Semester & holidays</h2><p class="muted">Loading academic engine…</p>';
+  const [{data:years,error:yerr},{data:sems,error:serr},{data:events,error:eerr}]=await Promise.all([
+    db.from('academic_years').select('*').order('created_at',{ascending:false}),
+    db.from('semesters').select('*,academic_years(name)').order('id',{ascending:false}),
+    db.from('academic_calendar').select('*').order('start_date',{ascending:true})
+  ]);
+  if(yerr||serr||eerr)return accountBody.innerHTML=`<h2>Semester & holidays</h2><div class="auth-status auth-error">${escapeHtml((yerr||serr||eerr).message)}</div><button class="secondary auth-wide" onclick="openAccountPanel()">← Back</button>`;
+  window.__v10Years=years||[];window.__v10Sems=sems||[];window.__v10Events=events||[];
+  const active=(sems||[]).find(x=>x.status==='active');
+  accountBody.innerHTML=`<div class="auth-kicker">V10 ACADEMIC ENGINE</div><h2>Semester & holidays</h2><p class="muted">${active?`Active: Semester ${active.semester_no} · ${escapeHtml(active.academic_years?.name||'')}`:'No active semester yet'}</p>
+  <button class="primary auth-wide" onclick="v10ShowYearForm()">+ Academic year</button>
+  <button class="primary auth-wide" onclick="v10ShowSemesterForm()">+ Create semester</button>
+  <button class="primary auth-wide" onclick="v10ShowEventForm()">+ Add holiday / event</button>
+  <h3>Semesters</h3>${(sems||[]).length?(sems||[]).map(x=>`<div class="auth-status"><b>Semester ${x.semester_no}</b> <span class="v10-chip">${x.status}</span><div class="muted">${escapeHtml(x.academic_years?.name||'')} · ${v10DateText(x.starts_on)} ${x.ends_on?'– '+v10DateText(x.ends_on):''}</div>${x.status!=='active'?`<button class="primary auth-wide" onclick="v10PublishSemester(${x.id})">Publish as active</button>`:''}</div>`).join(''):'<p class="muted">No semesters created.</p>'}
+  <h3>Upcoming calendar</h3>${(events||[]).filter(x=>new Date((x.end_date||x.start_date)+'T23:59:59')>=new Date()).slice(0,8).map(x=>`<div class="v10-event"><span class="v10-chip">${escapeHtml(x.event_type)}</span><b style="display:block;margin-top:7px">${escapeHtml(x.title)}</b><small class="muted">${v10DateText(x.start_date)}${x.end_date?' – '+v10DateText(x.end_date):''}</small></div>`).join('')||'<p class="muted">No upcoming events.</p>'}
+  <button class="secondary auth-wide" onclick="openAccountPanel()">← Back</button>`;
+}
+function v10ShowYearForm(){accountBody.innerHTML=`<div class="auth-kicker">NEW ACADEMIC YEAR</div><h2>Create academic year</h2><div class="v10-form"><input id="v10YearName" placeholder="2026–27"><button class="primary" onclick="v10CreateYear()">Create</button><button class="secondary" onclick="openSemesterManager()">← Back</button></div>`}
+async function v10CreateYear(){const n=document.getElementById('v10YearName').value.trim();if(!n)return alert('Enter academic year');const{error}=await db.rpc('admin_create_academic_year',{p_name:n});if(error)return alert(error.message);openSemesterManager()}
+function v10ShowSemesterForm(){const ys=window.__v10Years||[];if(!ys.length)return alert('Create an academic year first.');accountBody.innerHTML=`<div class="auth-kicker">NEW SEMESTER</div><h2>Create semester</h2><div class="v10-form"><select id="v10SemYear">${ys.map(x=>`<option value="${x.id}">${escapeHtml(x.name)}</option>`).join('')}</select><select id="v10SemNo">${[1,2,3,4,5,6,7,8].map(x=>`<option value="${x}">Semester ${x}</option>`).join('')}</select><div class="v10-row"><input id="v10SemStart" type="date"><input id="v10SemEnd" type="date"></div><button class="primary" onclick="v10CreateSemester()">Create draft</button><button class="secondary" onclick="openSemesterManager()">← Back</button></div>`}
+async function v10CreateSemester(){const{error}=await db.rpc('admin_create_semester',{p_academic_year_id:+document.getElementById('v10SemYear').value,p_semester_no:+document.getElementById('v10SemNo').value,p_starts_on:document.getElementById('v10SemStart').value||null,p_ends_on:document.getElementById('v10SemEnd').value||null});if(error)return alert(error.message);openSemesterManager()}
+async function v10PublishSemester(id){if(!confirm('Make this the active semester? The previous active semester will be archived.'))return;const{error}=await db.rpc('admin_publish_semester',{p_semester_id:id});if(error)return alert(error.message);await openSemesterManager();loadV10HolidayCard()}
+function v10ShowEventForm(){const ys=window.__v10Years||[],ss=window.__v10Sems||[];if(!ys.length)return alert('Create an academic year first.');accountBody.innerHTML=`<div class="auth-kicker">ACADEMIC CALENDAR</div><h2>Add holiday or event</h2><div class="v10-form"><input id="v10EventTitle" placeholder="Diwali Vacation"><select id="v10EventType">${['holiday','vacation','semester_start','semester_end','registration','midsem','endsem','practical','result','event','other'].map(x=>`<option value="${x}">${x.replace('_',' ')}</option>`).join('')}</select><select id="v10EventYear">${ys.map(x=>`<option value="${x.id}">${escapeHtml(x.name)}</option>`).join('')}</select><select id="v10EventSem"><option value="">No specific semester</option>${ss.map(x=>`<option value="${x.id}">Semester ${x.semester_no}</option>`).join('')}</select><div class="v10-row"><input id="v10EventStart" type="date"><input id="v10EventEnd" type="date"></div><textarea id="v10EventDesc" placeholder="Optional description"></textarea><button class="primary" onclick="v10AddEvent()">Save event</button><button class="secondary" onclick="openSemesterManager()">← Back</button></div>`}
+async function v10AddEvent(){const title=document.getElementById('v10EventTitle').value.trim(),start=document.getElementById('v10EventStart').value;if(!title||!start)return alert('Title and start date are required.');const{error}=await db.rpc('admin_add_academic_event',{p_academic_year_id:+document.getElementById('v10EventYear').value,p_semester_id:document.getElementById('v10EventSem').value?+document.getElementById('v10EventSem').value:null,p_title:title,p_event_type:document.getElementById('v10EventType').value,p_start_date:start,p_end_date:document.getElementById('v10EventEnd').value||null,p_description:document.getElementById('v10EventDesc').value.trim()||null,p_is_highlighted:['holiday','vacation'].includes(document.getElementById('v10EventType').value)});if(error)return alert(error.message);await openSemesterManager();loadV10HolidayCard()}
+window.addEventListener('load',()=>setTimeout(loadV10HolidayCard,1200));
+</script>
+
+</body></html>

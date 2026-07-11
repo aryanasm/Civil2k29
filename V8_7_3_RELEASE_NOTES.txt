@@ -1,0 +1,8 @@
+CIVIL 2K29 HUB — V8.7.3 PUSH ALERT CONFIG
+
+- Configured the browser VAPID public key.
+- Existing V8.7.2 auth/account-switch flow preserved.
+- No database schema changes required if V8_3_PUSH_SQL.sql was already run.
+- Real background push still requires Supabase Edge Function secrets and the news INSERT webhook.
+
+Do NOT upload any VAPID private key to Cloudflare Pages.

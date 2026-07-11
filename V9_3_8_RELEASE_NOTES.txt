@@ -1,0 +1,14 @@
+Civil 2K29 v9.3.8 — Profiles & Admin Registry
+
+NEW
+- Edit profile
+- Profile picture upload/remove
+- Bio/skills field
+- Admin Registration Overview
+- Total, pending, approved and rejected counts
+- Searchable registration list with photo, name, roll, email, status and request time
+- User-facing CR / CR Admin labels changed to Admin
+- Internal database roles preserved for compatibility
+
+SETUP
+Run V9_3_8_PROFILES_ADMIN_REGISTRY_SQL.sql first, then deploy the ZIP.

@@ -1,0 +1,9 @@
+Civil 2K29 Hub v9.3.5
+- Added Who can vote? section to Election Control Center
+- Select All 65 or choose students individually
+- Live selected-voter count
+- Save eligible voters to Supabase
+- Turnout denominator updates from saved eligible voters
+- Voter list locks when election is no longer in draft
+
+SETUP: Run V9_3_5_ELIGIBLE_VOTERS_SQL.sql once in Supabase SQL Editor, then deploy this build.

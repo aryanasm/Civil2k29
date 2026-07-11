@@ -1,0 +1,19 @@
+Civil 2K29 v9.3.7.2 — Email Registration Fix
+
+Verified registration form fields:
+- Full name
+- Roll number
+- Institute email
+- Password
+- Confirm password
+
+Verified signup logic:
+- Email is used in Supabase Auth signUp
+- Email must match the roll number
+- No verification-email UI flow
+- CR approval remains the access gate
+
+Fix:
+- Old service-worker cache was still v9.3.4.
+- Cache bumped to v9.3.7.2.
+- One-time old Civil 2K29 cache cleanup added.

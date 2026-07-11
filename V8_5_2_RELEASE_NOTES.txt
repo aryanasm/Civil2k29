@@ -1,0 +1,9 @@
+Civil 2K29 Hub — V8.5.2
+
+Password reset rate-limit protection:
+- Prevents double taps / duplicate in-flight reset requests.
+- Uses an exact countdown only when Supabase returns an actual retry duration.
+- Persists an exact Supabase-provided retry deadline across page reloads.
+- If Supabase returns only “rate limit exceeded” without a retry duration, no fake countdown is shown.
+- Replaces raw browser alerts with an inline status message.
+- Keeps the existing V8.5.1 recovery redirect and all previous features unchanged.

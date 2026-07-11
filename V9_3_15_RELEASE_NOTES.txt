@@ -1,0 +1,6 @@
+v9.3.15
+- Loads member profile only through secure get_my_member_profile RPC.
+- Supports JSONB object response from the new RPC (not only array responses).
+- Removes blocked direct class_members avatar read.
+- Keeps avatar_url after refresh/reopen.
+- Cache bumped to v9.3.15.

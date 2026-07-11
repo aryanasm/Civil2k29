@@ -1,0 +1,7 @@
+CIVIL 2K29 V9.0 — CIVIL LAB BOOK
+- Full Practical mode for 10 major lab tests
+- Aim, apparatus, theory, formula, editable observation tables, automatic calculations, result, precautions
+- Save practical locally and reopen saved work
+- Print / Save as PDF report with student details
+- Existing quick calculators retained for all 21 tools
+- No Supabase or SQL changes required

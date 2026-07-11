@@ -1,0 +1,9 @@
+Civil2K29 v10.1
+- Admin Control Centre: Semester & holidays tile
+- Create academic years
+- Create semester drafts
+- Publish one active semester
+- Add holidays, vacations, exams and academic events
+- Student home: next holiday/event countdown
+- Existing v9.3.19 profile/admin/election/timetable logic preserved
+Requires the v10 SQL already run in Supabase.
